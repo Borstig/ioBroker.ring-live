@@ -1,0 +1,47 @@
+The event runtime includes the Ring-MQTT sources listed in vendor/ring-mqtt/PROVENANCE.json. Original reception and device-processing code is retained; configuration, persistence and disabled media integrations are documented in README.md.
+
+Ring transport startup and subscription maintenance adapted from:
+https://github.com/tsightler/ring-mqtt/tree/v5.9.3
+Commit d28fdbd56a850d57cce2fdf43a438033e78f1e6b
+lib/ring.js and devices/camera.js
+
+MIT License
+
+Copyright (c) 2022 tsightler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Project artwork: admin/ring-live.png, created for this project, as confirmed by the user.
+No third-party trademark rights are asserted for this artwork.
+Embedded Ring and ioBroker marks remain the property of their respective owners.
+
+Security packaging adaptations (0.9.4):
+- werift 0.22.9 dependency declaration: ip ^2.0.1 replaced by npm:@eggjs/ip@2.1.0.
+- ffmpeg-for-homebridge 2.2.2 dependency declaration: tar ^7.5.12 replaced by 8.1.2.
+No JavaScript implementation in either package is modified. The declarations
+are applied reproducibly by scripts/prepare-bundle.cjs before packaging.
+The Ring client and these branches are bundled to preserve the corrected tree
+when installed as an ioBroker dependency. Original package copyright/license
+files are retained. The FFmpeg executable and download cache are not distributed.
+FFmpeg's installer fetches a platform-specific binary on the target system;
+the binary and its codecs have their own licensing terms.
+
+Security fork source: https://github.com/eggjs/node-ip
+Package @eggjs/ip 2.1.0 (MIT); original copyright notices remain in the package.
+Tar source: https://github.com/isaacs/node-tar, package tar 8.1.2 (ISC).

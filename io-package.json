@@ -1,0 +1,301 @@
+{
+  "common": {
+    "name": "ring-live",
+    "version": "0.10.5",
+    "titleLang": {
+      "en": "Ring Live",
+      "de": "Ring Live"
+    },
+    "desc": {
+      "en": "Ring cameras, doorbell and motion events, and snapshots",
+      "de": "Ring-Kameras, Klingel- und Bewegungsereignisse sowie Schnappschüsse"
+    },
+    "authors": [
+      "Borstig"
+    ],
+    "license": "MIT",
+    "platform": "Javascript/Node.js",
+    "mode": "daemon",
+    "enabled": false,
+    "extIcon": "",
+    "readme": "README.md",
+    "loglevel": "info",
+    "type": "iot-systems",
+    "connectionType": "cloud",
+    "dataSource": "push",
+    "compact": false,
+    "adminUI": {
+      "config": "json",
+      "tab": "materialize"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=7.0.0"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.7.22"
+      }
+    ],
+    "messagebox": true,
+    "adminTab": {
+      "name": {
+        "de": "Ring-Kameras",
+        "en": "Ring Cameras"
+      },
+      "singleton": true,
+      "link": "/adapter/ring-live/tab_m.html?instance=0",
+      "order": 210,
+      "icon": "ring-live.png"
+    },
+    "icon": "ring-live.png",
+    "news": {
+      "0.10.5": {
+        "de": "Neues vom Nutzer bereitgestelltes Logo für Adapter und Kameraseite.",
+        "en": "New user-supplied logo for adapter and camera page."
+      },
+      "0.10.4": {
+        "de": "Videopakete länger puffern und sortieren; gefilterte Paket-/Decoderdiagnose ergänzen.",
+        "en": "Buffer and reorder delayed video packets; add filtered packet and decoder diagnostics."
+      },
+      "0.10.3": {
+        "de": "Kompakte Bildkarten mit Ereigniszeit und aufklappbaren Details.",
+        "en": "Compact image cards with event time and expandable details."
+      },
+      "0.10.2": {
+        "de": "Kameraaktionen in einheitlichem Raster, klare Aktionsfarben und aufgeräumte leere Archive.",
+        "en": "Consistent camera action grid, clear action hierarchy and cleaner empty archives."
+      },
+      "0.10.1": {
+        "de": "Videoplayer beim Aktualisieren erhalten; Videozeitstempel und Bildrate normalisieren, Schlüsselbilder beim Start erneut anfordern.",
+        "en": "Preserve video players during refresh; normalize video timing and frame rate and retry startup key frames."
+      },
+      "0.10.0": {
+        "de": "Tages-/Wochenfilter, Bildauswahl und Sammellöschen sowie kurze MP4-Aufnahmen mit Ton.",
+        "en": "Day/week image filters, selection and batch deletion, plus short MP4 recordings with audio."
+      },
+      "0.9.4": {
+        "de": "Sicherheitskorrekturen im Abhängigkeitsbaum und eigenes Symbol.",
+        "en": "Dependency security fixes and original project icon."
+      },
+      "0.9.3": {
+        "en": "Prepare initial public preview with documentation, tests and provenance.",
+        "de": "Erste öffentliche Vorschau mit Dokumentation, Tests und Quellenhinweisen vorbereitet."
+      }
+    }
+  },
+  "native": {
+    "refreshToken": "",
+    "archiveDingCameras": [],
+    "archiveMotionCameras": [],
+    "archiveRetentionDays": 7,
+    "archiveMaxMegabytes": 250,
+    "archiveMotionCooldownSeconds": 30,
+    "archiveHdCameras": [],
+    "videoDingCameras": [],
+    "videoMotionCameras": [],
+    "videoDurationSeconds": 10,
+    "videoRetentionDays": 7,
+    "videoMaxMegabytes": 250,
+    "videoCooldownSeconds": 60
+  },
+  "encryptedNative": [
+    "refreshToken"
+  ],
+  "protectedNative": [
+    "refreshToken"
+  ],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Status"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": "Ring API devices loaded (does not confirm push delivery)",
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.pushReceived",
+      "type": "state",
+      "common": {
+        "name": "Live doorbell event received since startup",
+        "type": "boolean",
+        "role": "indicator",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.pushStatus",
+      "type": "state",
+      "common": {
+        "name": "Push registration and subscription stage",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": "waiting"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.rawPushCount",
+      "type": "state",
+      "common": {
+        "name": "Push messages routed to monitored cameras since startup",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.notificationCount",
+      "type": "state",
+      "common": {
+        "name": "Parsed camera notifications since startup",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastNotificationKind",
+      "type": "state",
+      "common": {
+        "name": "Last parsed notification kind (ding, motion, other)",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.receiverStatus",
+      "type": "state",
+      "common": {
+        "name": "Push receiver connection stage",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": "waiting"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.receiverLastSignal",
+      "type": "state",
+      "common": {
+        "name": "Last safe push receiver diagnostic signal",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.receiverMessageCount",
+      "type": "state",
+      "common": {
+        "name": "Decrypted messages received before Ring parsing",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.decryptErrorCount",
+      "type": "state",
+      "common": {
+        "name": "Messages rejected due to decryption errors",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.registrationRetryCount",
+      "type": "state",
+      "common": {
+        "name": "Push phone registration failures",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.pushNetwork",
+      "type": "state",
+      "common": {
+        "name": "Push connection address family diagnostic",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": "waiting"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.registration",
+      "type": "state",
+      "common": {
+        "name": "Safe Ring registration and subscription audit (JSON)",
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": "{}"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.motionReceived",
+      "type": "state",
+      "common": {
+        "name": "Live motion event received since startup",
+        "type": "boolean",
+        "role": "indicator",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ]
+}

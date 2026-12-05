@@ -1,0 +1,35 @@
+name: Fehlerbericht
+description: Ein Problem mit Ring Live melden
+title: "[Fehler] "
+body:
+  - type: markdown
+    attributes:
+      value: "Bitte keine Token, Passwörter, 2FA-Codes, Sitzungsdateien oder privaten Bilder anhängen."
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versionen und Installation
+      description: Ring Live, Node.js, js-controller, Admin, Betriebssystem und Docker ja/nein.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Ring-Modell / Modellkennung
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Schritte, erwartetes und tatsächliches Ergebnis
+    validations:
+      required: true
+  - type: textarea
+    id: events
+    attributes:
+      label: Empfangsprüfung
+      description: Meldet die Ring-App das Ereignis? Was zeigen info.connection, info.pushReceived und info.receiverStatus? Keine Geräte- oder Standort-IDs nötig.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Bereinigte Ring-Live-Logs
+      description: Nur relevante Zeilen; Zugangsdaten und private Angaben vorher entfernen.
+      render: text

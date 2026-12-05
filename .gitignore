@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.tgz
+*.log
+coverage/
+.env
+.env.*
+session.json*
+ring-state.json*
+iobroker.json
+*.pem
+*.key
+.pack-restore.json

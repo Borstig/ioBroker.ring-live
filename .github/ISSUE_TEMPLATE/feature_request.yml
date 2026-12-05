@@ -1,0 +1,16 @@
+name: Funktionswunsch
+description: Eine Verbesserung vorschlagen
+title: "[Wunsch] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Gewünschtes Verhalten und gegebenenfalls Ring-Modell
+    validations:
+      required: true

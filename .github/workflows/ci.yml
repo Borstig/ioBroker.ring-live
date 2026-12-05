@@ -1,0 +1,39 @@
+name: Tests and package
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.19.0', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --omit=dev
+      - run: npm pack --dry-run
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --omit=dev
+      - run: npm pack
+      - run: node scripts/verify-package.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ring-live-preview-package
+          path: iobroker.ring-live-*.tgz

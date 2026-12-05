@@ -1,0 +1,257 @@
+{
+  "type": "panel",
+  "items": {
+    "_accountTitle": {
+      "type": "staticText",
+      "text": "Ring-Konto",
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold"
+      },
+      "xs": 12
+    },
+    "_description": {
+      "type": "staticText",
+      "text": "Deine Anmeldung bleibt nach einem Neustart erhalten. Melde dich nur erneut an, wenn die Verbindung zu Ring nicht mehr funktioniert. Passwort und Bestätigungscode werden nicht gespeichert.",
+      "xs": 12
+    },
+    "_alive": {
+      "type": "alive",
+      "textAlive": "",
+      "textNotAlive": "Bitte zuerst die Ring-Live-Instanz starten.",
+      "xs": 12,
+      "hidden": "_alive"
+    },
+    "_loginMessage": {
+      "type": "text",
+      "label": "Anmeldestatus",
+      "readOnly": true,
+      "doNotSave": true,
+      "xs": 12,
+      "hidden": "!data._loginMessage"
+    },
+    "_loginEmail": {
+      "type": "text",
+      "label": "Ring-E-Mail-Adresse",
+      "doNotSave": true,
+      "hidden": "data._loginStage === 'code'",
+      "xs": 12
+    },
+    "_loginPassword": {
+      "type": "password",
+      "label": "Ring-Passwort",
+      "visible": true,
+      "doNotSave": true,
+      "hidden": "data._loginStage === 'code'",
+      "xs": 12
+    },
+    "_loginConfirm": {
+      "type": "checkbox",
+      "label": "Ich möchte mich neu anmelden und die bisherige Anmeldung ersetzen.",
+      "doNotSave": true,
+      "hidden": "data._loginStage === 'code'",
+      "xs": 12
+    },
+    "_loginStart": {
+      "type": "sendTo",
+      "label": "Bei Ring anmelden",
+      "command": "ringLogin",
+      "jsonData": "${JSON.stringify({ email: data._loginEmail || '', password: data._loginPassword || '', confirmed: data._loginConfirm === true })}",
+      "useNative": true,
+      "showProcess": true,
+      "timeout": 240000,
+      "variant": "contained",
+      "disabled": "!_alive",
+      "hidden": "data._loginStage === 'code'",
+      "xs": 12
+    },
+    "_loginCode": {
+      "type": "text",
+      "label": "Sechsstelliger 2FA-Code",
+      "trim": true,
+      "maxLength": 6,
+      "doNotSave": true,
+      "hidden": "data._loginStage !== 'code'",
+      "xs": 12
+    },
+    "_loginVerify": {
+      "type": "sendTo",
+      "label": "Code bestätigen",
+      "command": "ringLoginCode",
+      "jsonData": "${JSON.stringify({ id: data._loginId || '', code: data._loginCode || '' })}",
+      "useNative": true,
+      "showProcess": true,
+      "timeout": 240000,
+      "variant": "contained",
+      "hidden": "data._loginStage !== 'code'",
+      "disabled": "!_alive",
+      "xs": 6
+    },
+    "_loginCancel": {
+      "type": "sendTo",
+      "label": "Anmeldung abbrechen",
+      "command": "ringLoginCancel",
+      "jsonData": "${JSON.stringify({ id: data._loginId || '' })}",
+      "useNative": true,
+      "showProcess": true,
+      "hidden": "data._loginStage !== 'code'",
+      "disabled": "!_alive",
+      "xs": 6
+    },
+    "_loginId": {
+      "type": "text",
+      "hidden": true,
+      "doNotSave": true
+    },
+    "_loginStage": {
+      "type": "text",
+      "hidden": true,
+      "doNotSave": true
+    },
+    "_archiveTitle": {
+      "type": "staticText",
+      "text": "Ereignisbilder",
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold"
+      },
+      "xs": 12
+    },
+    "_archiveHelp": {
+      "type": "staticText",
+      "text": "Wähle die Kameras aus, deren Klingel- oder Bewegungsereignisse ein Bild speichern sollen. Ohne Auswahl ist die Funktion aus. Älteste Bilder werden bei Ablauf der Aufbewahrung oder Erreichen des Speicherlimits automatisch gelöscht. Ausschalten beendet neue Aufnahmen; bestehende Bilder unterliegen weiter diesen Grenzen. Ring kann ein älteres Bild liefern oder den Abruf blockieren. Aufnahmezeit und Ereigniszeit werden getrennt angezeigt.",
+      "xs": 12
+    },
+    "archiveDingCameras": {
+      "type": "selectSendTo",
+      "command": "ringCameraOptions",
+      "label": "Bei Klingeln speichern – Kameras",
+      "multiple": true,
+      "manual": false,
+      "noTranslation": true,
+      "xs": 12
+    },
+    "archiveMotionCameras": {
+      "type": "selectSendTo",
+      "command": "ringCameraOptions",
+      "label": "Bei Bewegung speichern – Kameras",
+      "multiple": true,
+      "manual": false,
+      "noTranslation": true,
+      "xs": 12
+    },
+    "archiveHdCameras": {
+      "type": "selectSendTo",
+      "command": "ringCameraOptions",
+      "label": "HD-Ereignisbilder für diese Kameras (sonst Standard)",
+      "multiple": true,
+      "manual": false,
+      "noTranslation": true,
+      "xs": 12
+    },
+    "_archiveHdHelp": {
+      "type": "staticText",
+      "text": "HD bezeichnet ein Bild aus einem kurz gestarteten Livestream. Gespeichert wird die tatsächlich gelieferte Auflösung; die Pixelmaße stehen am Bild. Es kann mehr Akku und kurzzeitig mehr Rechenleistung benötigen. FFmpeg wird benötigt. Standard bleibt die Voreinstellung.",
+      "xs": 12
+    },
+    "archiveRetentionDays": {
+      "type": "number",
+      "label": "Aufbewahrung (Tage, 1–365)",
+      "min": 1,
+      "max": 365,
+      "xs": 12,
+      "sm": 4
+    },
+    "archiveMaxMegabytes": {
+      "type": "number",
+      "label": "Speicherlimit für Ereignisbilder (MiB, 10–1000)",
+      "min": 10,
+      "max": 1000,
+      "xs": 12,
+      "sm": 4
+    },
+    "archiveMotionCooldownSeconds": {
+      "type": "number",
+      "label": "Mindestabstand für Bewegungsbilder (Sekunden, 5–3600)",
+      "min": 5,
+      "max": 3600,
+      "xs": 12,
+      "sm": 4
+    },
+    "_archiveLimits": {
+      "type": "staticText",
+      "text": "Die Grenzen gelten gemeinsam für diese Instanz; zusätzlich werden höchstens 1000 Ereignisbilder aufbewahrt. Die Bereinigung erfolgt beim Start, vor neuen Bildern und stündlich. Manuelle Schnappschüsse bleiben davon getrennt.",
+      "xs": 12
+    },
+    "_videoTitle": {
+      "type": "staticText",
+      "text": "Kurze Videoaufnahmen mit Ton",
+      "style": {
+        "fontSize": 20,
+        "fontWeight": "bold"
+      },
+      "xs": 12
+    },
+    "_videoHelp": {
+      "type": "staticText",
+      "text": "Automatische Videoaufnahmen sind ohne Kameraauswahl ausgeschaltet. Manuelle Aufnahmen starten auf der Kameraseite. Videos werden nach dem Ereignis aufgenommen, ohne Vorlauf. Ton wird gespeichert, soweit die Kamera ihn liefert. FFmpeg wird benötigt. Aufnahmen können mehr Akku und Datenverkehr benötigen. Während einer Aufnahme ist kein weiterer Livestream-Abruf möglich; Klingelimpulse laufen unabhängig weiter. Videos werden mit 15 Bildern pro Sekunde neu codiert; dies benötigt kurzzeitig zusätzliche Rechenleistung.",
+      "xs": 12
+    },
+    "videoDingCameras": {
+      "type": "selectSendTo",
+      "command": "ringCameraOptions",
+      "label": "Bei Klingeln Video aufnehmen – Kameras",
+      "multiple": true,
+      "manual": false,
+      "noTranslation": true,
+      "xs": 12
+    },
+    "videoMotionCameras": {
+      "type": "selectSendTo",
+      "command": "ringCameraOptions",
+      "label": "Bei Bewegung Video aufnehmen – Kameras",
+      "multiple": true,
+      "manual": false,
+      "noTranslation": true,
+      "xs": 12
+    },
+    "videoDurationSeconds": {
+      "type": "number",
+      "label": "Aufnahmedauer (Sekunden)",
+      "min": 5,
+      "max": 30,
+      "xs": 12,
+      "sm": 6
+    },
+    "videoRetentionDays": {
+      "type": "number",
+      "label": "Videoaufbewahrung (Tage)",
+      "min": 1,
+      "max": 365,
+      "xs": 12,
+      "sm": 6
+    },
+    "videoMaxMegabytes": {
+      "type": "number",
+      "label": "Videospeicher insgesamt (MiB)",
+      "min": 50,
+      "max": 2000,
+      "xs": 12,
+      "sm": 6
+    },
+    "videoCooldownSeconds": {
+      "type": "number",
+      "label": "Mindestabstand automatischer Videos (Sekunden)",
+      "min": 30,
+      "max": 3600,
+      "xs": 12,
+      "sm": 6
+    },
+    "_videoLimits": {
+      "type": "staticText",
+      "text": "Separate Grenzen für Videos: höchstens 25 MiB pro Aufnahme und 200 Videos pro Instanz. Bereinigung beim Start, vor neuen Aufnahmen und stündlich. Eine laufende Aufnahme wird nicht durch weitere Ereignisse verlängert. Bilder werden bei automatischen Aufnahmen zuerst abgerufen; dadurch kann das Video später beginnen.",
+      "xs": 12
+    }
+  },
+  "i18n": false
+}

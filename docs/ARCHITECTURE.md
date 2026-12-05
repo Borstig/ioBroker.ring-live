@@ -1,0 +1,60 @@
+# Architektur und Herkunft
+
+## Datenweg
+
+```text
+Ring / Push-Dienst
+       │
+       ▼
+separater Node-Unterprozess
+  @tsightler/ring-client-api + übernommene Ring-MQTT-Geräteverarbeitung
+       │ privater Node-IPC-Kanal
+       ▼
+ioBroker-Hauptprozess
+  verschlüsselte Sitzung → Ereignis-ID-Prüfung → Datenpunkte / Automationen
+                          └→ begrenzte Bildwarteschlange → ioBroker-Dateispeicher
+```
+
+Der Unterprozess isoliert die Singletons des ursprünglichen Laufzeitkerns. Es wird keine MQTT-Verbindung aufgebaut. Eine interne Kompatibilitätsvariable heißt weiterhin `mqttConnected`; sie ermöglicht den übernommenen Wartungs-/Veröffentlichungspfad und bezeichnet hier keinen Brokerstatus.
+
+## Übernommene Quellen
+
+Basis: [Ring-MQTT 5.9.3](https://github.com/tsightler/ring-mqtt/tree/v5.9.3), Commit `d28fdbd56a850d57cce2fdf43a438033e78f1e6b`. `vendor/ring-mqtt/PROVENANCE.json` enthält Herkunft, Dateiliste, ursprüngliche Git-Blob-Prüfsummen und Anpassungen. Tests vergleichen die erhaltenen Originalquellen damit. Veränderte Konfigurations-/Medienmodule werden getrennt von erhaltenen Originaldateien dokumentiert.
+
+Direkte Ring-Abhängigkeit: `@tsightler/ring-client-api@14.3.1-beta.0`; Push-Empfänger: `@eneris/push-receiver@4.3.1` im festgeschriebenen Abhängigkeitsbaum. Diese Versionen sind bewusst reproduzierbar festgelegt. Sie sind keine Behauptung, dass dies langfristig die einzigen funktionierenden Versionen sind.
+
+Die Konfiguration liegt im Speicher des Unterprozesses; Sitzung und Token-Rotation werden im Hauptprozess persistiert. Der ursprüngliche Snapshot-Automatismus, MQTT/Home-Assistant-Ausgabe und go2rtc werden nicht gestartet. Für Bilder gibt es eigene begrenzte Anfragen und eine kurzlebige FFmpeg-Verarbeitung für Livebilder.
+
+Der Push-Socket wird gezielt auf IPv4 begrenzt. Diagnose-Hooks beobachten Registrierung und Zustellung, übertragen aber nur erlaubte Statusfelder und Zähler. Dies ist eine Anpassung dieses Projekts, keine nachgewiesene allgemeine Lösung für alle Ring-Installationen.
+
+## Sitzung und Ereignisse
+
+Token-Rotationen werden serialisiert und atomar verschlüsselt gespeichert und anschließend gegenüber dem Unterprozess bestätigt. Ein erzwungener Abbruch kann eine noch nicht übertragene Rotation verlieren. Die Entschlüsselung benötigt das ursprüngliche ioBroker-Systemgeheimnis.
+
+Die letzten je 128 Klingel- und Bewegungs-IDs werden vor Ausgabe des Impulses persistiert. Damit werden Wiederholungen innerhalb dieses gespeicherten Fensters auch nach einem Neustart unterdrückt; dies ist keine unbegrenzte Exactly-once-Garantie.
+
+Archivbilder liegen im ioBroker-Dateispeicher unter der jeweiligen Instanz. Der lokale Archivindex wird atomar gespeichert. Alter, Dateigröße, Anzahl, Pfade und Bilddaten werden begrenzt. Ein beschädigter Index hält das Archiv an. Unbekannte Bildaufnahmezeiten bleiben unbekannt.
+
+## Einordnung des ursprünglichen Empfangsproblems
+
+In einer Installation lieferte Ring-MQTT Klingelereignisse, während der damalige ioBroker-Ring-Adapter und mehrere frühe Testvarianten keine Ereignisse lieferten. Der hier verwendete vollständige Laufzeitpfad mit eigener Anmeldung und zusammengehöriger gespeicherter Client-Identität funktionierte schließlich.
+
+Damit ist **nicht bewiesen**, dass Docker, Node.js, IPv6, ein auf einem Mac erzeugtes Token oder eine einzelne Bibliotheksversion die Ursache war. Mehrere isolierte Vergleiche konnten diese Vermutungen nicht bestätigen. Dieses Projekt dokumentiert einen funktionierenden Ansatz, keinen abschließend isolierten Fehler im anderen Adapter.
+
+## Sicherheitskorrekturen und reproduzierbare Paketierung (0.9.4)
+
+`werift@0.22.9` bleibt unverändert; seine `ip`-Abhängigkeit verwendet den API-kompatiblen Sicherheitsfork `@eggjs/ip@2.1.0`. `ffmpeg-for-homebridge@2.2.2` verwendet `tar@8.1.2`. Die Standardauflösung der Quelldateien wird zunächst durch gezielte npm-Overrides gesteuert. Da Overrides eines installierten Unterpakets im übergeordneten ioBroker-Projekt nicht gelten, werden der festgeschriebene Ring-Client und die betroffenen Zweige im Installationspaket mitgeliefert.
+
+Vor dem Packen werden nur die beiden Abhängigkeitsdeklarationen der installierten Pakete angepasst. Deren JavaScript-Implementierungen werden nicht verändert. `prepare-bundle.cjs` prüft die tatsächlichen Versionen und entfernt vorübergehend lokale FFmpeg-Binärdateien und den Downloadcache aus dem Packbaum; `restore-bundle.cjs` stellt sie nach dem Packen wieder her. Bei unterbrochenem Packvorgang diesen Wiederherstellungsbefehl manuell ausführen. Die temporäre Zustandsdatei wird nicht gepackt.
+
+Eine unabhängige Installation des Tarballs wird geprüft, weil ein grüner Audit nur im Entwicklungsverzeichnis die spätere ioBroker-Auflösung nicht belegt. Tests prüfen STUN-Adresskodierung für IPv4/IPv6, Beispiele aus dem IP-Advisory, FFmpeg-kompatible Archivextraktion und die Begrenzung von Symlink-Ausbrüchen. Ein Hardwaretest der neuen Abhängigkeitskombination bleibt erforderlich.
+
+## Video-RTP-Puffer und Diagnose (0.10.4)
+
+Der Ring-Client reicht empfangene RTP-Pakete an lokale FFmpeg-UDP-Eingänge weiter. Die Zusatzoptionen werden pro Videoaufnahme an den vorhandenen SDP-Demuxer übergeben; es gibt keinen neuen Server, keinen alternativen Ring-Login und keine Veränderung am Ereignis-/Push-Empfang. Die direkte H.264/AAC-Aufbereitung aus 0.10.1 bleibt bestehen.
+
+Der passive Beobachter zählt Sequenzlücken und Wiederholungen in begrenzten Fenstern pro SSRC. Er hält keine Video-Payloads. Ein temporärer Hook auf `FfmpegProcess.writeStdin` hängt nur für den zum aktuellen Ausgabepfad gehörenden FFmpeg-Prozess einen Fehlerzähler an dessen stderr. Hooks und Subscriptions werden am Aufnahmeende wieder entfernt. Nur festgelegte begrenzte Zahlenwerte passieren den privaten IPC-Kanal und werden in ioBroker veröffentlicht.
+
+Die Integrationstests verwenden einen synthetischen H.264-/PCMU-Sender, echte UDP-Sockets und die vorhandene `StreamingSession`. Sie benötigen kein Ring-Konto. Die Vergleichsgruppe verwendet die bisherige Pufferung; die Testgruppe dieselben absichtlich verzögerten/duplizierten Pakete und die korrigierten Pufferoptionen. Der Test belegt den Umgang mit später eintreffenden Paketen, nicht automatisch die tatsächliche Verlustursache eines NAS.
+
+Primärquellen: [FFmpeg-SDP/RTP-Implementierung, Version 8.0](https://github.com/FFmpeg/FFmpeg/blob/n8.0/libavformat/rtsp.c) und [Ring-MQTT-Dokumentation des früheren Werift-Videowegs](https://github.com/tsightler/ring-mqtt/wiki/Video-Streaming/6ba851021435dc3ce2176672cbc6871efbaee6bd).

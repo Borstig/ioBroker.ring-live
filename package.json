@@ -1,0 +1,71 @@
+{
+  "name": "iobroker.ring-live",
+  "version": "0.10.5",
+  "description": "Ring cameras, doorbell and motion events, and snapshots for ioBroker",
+  "main": "main.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "prepack": "node scripts/prepare-bundle.cjs",
+    "postpack": "node scripts/restore-bundle.cjs"
+  },
+  "files": [
+    "main.js",
+    "lib/",
+    "admin/",
+    "io-package.json",
+    "README.md",
+    "LICENSE",
+    "npm-shrinkwrap.json",
+    "test/",
+    "THIRD-PARTY-NOTICES.txt",
+    "vendor/",
+    "docs/",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "scripts/"
+  ],
+  "dependencies": {
+    "@iobroker/adapter-core": "3.4.3",
+    "@tsightler/ring-client-api": "14.3.1-beta.0",
+    "chalk": "5.6.2",
+    "date-fns": "4.1.0",
+    "debug": "4.4.3",
+    "write-file-atomic": "7.0.1",
+    "werift": "0.22.9",
+    "ffmpeg-for-homebridge": "2.2.2"
+  },
+  "author": "Borstig",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Borstig/ioBroker.ring-live.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Borstig/ioBroker.ring-live/issues"
+  },
+  "homepage": "https://github.com/Borstig/ioBroker.ring-live#readme",
+  "keywords": [
+    "ioBroker",
+    "ring",
+    "doorbell",
+    "camera",
+    "snapshot"
+  ],
+  "overrides": {
+    "werift": {
+      "ip": "npm:@eggjs/ip@2.1.0"
+    },
+    "ffmpeg-for-homebridge": {
+      "tar": "8.1.2"
+    }
+  },
+  "bundleDependencies": [
+    "@tsightler/ring-client-api",
+    "werift",
+    "ffmpeg-for-homebridge"
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "repository": "https://github.com/tsightler/ring-mqtt",
+  "tag": "v5.9.3",
+  "commit": "d28fdbd56a850d57cce2fdf43a438033e78f1e6b",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "a966dc540a570875bc321a22d6a1e33f6e9aee58"
+    },
+    {
+      "path": "devices/base-polled-device.js",
+      "sha": "af3fb110f6e2c79bfa3b760ac5857bacdd0b2c1b"
+    },
+    {
+      "path": "devices/base-ring-device.js",
+      "sha": "02ba6c2905bc83faa67ec6135912f140f2ed0a44"
+    },
+    {
+      "path": "devices/base-socket-device.js",
+      "sha": "57778c849dcaefd737ed925947d3b4a35ca1c9b6"
+    },
+    {
+      "path": "devices/base-station.js",
+      "sha": "31ebb96556073cda59a79f29ea341bd6e3c52a83"
+    },
+    {
+      "path": "devices/beam-outdoor-plug.js",
+      "sha": "31b7658b3bd9f1c101b1896dd24ee5248786ff2a"
+    },
+    {
+      "path": "devices/beam.js",
+      "sha": "feed07a60003723b08d8c269d1e0dbf95c5f1497"
+    },
+    {
+      "path": "devices/binary-sensor.js",
+      "sha": "b4ee18fc2d0f2c70e2d1fdc938d1f37e50d182b9"
+    },
+    {
+      "path": "devices/bridge.js",
+      "sha": "4496ccc05ffeb90ad0939a651fabfb7316d322a3"
+    },
+    {
+      "path": "devices/camera-livestream.js",
+      "sha": "7c06640008323ecc04797e523a90660b9b8e564c"
+    },
+    {
+      "path": "devices/camera.js",
+      "sha": "b3e5ff214146b6f206f07ce1ecf29d9b3778ec55"
+    },
+    {
+      "path": "devices/chime.js",
+      "sha": "51d3fbae31b3de9ffdb2ec716d9920b5bfa3c4e7"
+    },
+    {
+      "path": "devices/co-alarm.js",
+      "sha": "f3df5fd53ee2ee9b6c563b002ac5e28b406d2e56"
+    },
+    {
+      "path": "devices/fan.js",
+      "sha": "b11cc464811b0f7b1faa9a449473b01635a2031c"
+    },
+    {
+      "path": "devices/flood-freeze-sensor.js",
+      "sha": "9b43c5324e03261729439cd6d0550910b6766258"
+    },
+    {
+      "path": "devices/intercom.js",
+      "sha": "9d697bb9afdf064ea30363d5c2f98b2ce2a6e920"
+    },
+    {
+      "path": "devices/keypad.js",
+      "sha": "07d7c749bebedb7362219d46abf7d210bbe8fc3b"
+    },
+    {
+      "path": "devices/lock.js",
+      "sha": "d4765db81cbe3d79ec06832eb65c844b43169a04"
+    },
+    {
+      "path": "devices/modes-panel.js",
+      "sha": "cd3cd301c368fd5611265e627f07c8f0bfe75615"
+    },
+    {
+      "path": "devices/multi-level-switch.js",
+      "sha": "4497a0fe05064f660abeeac0210b93413a06d548"
+    },
+    {
+      "path": "devices/panic-button.js",
+      "sha": "05910794fcf5ae02cc9f771e4f10d22afc27efa1"
+    },
+    {
+      "path": "devices/range-extender.js",
+      "sha": "902f3c59c5afb84858f726a7eb36654cb7a3494c"
+    },
+    {
+      "path": "devices/security-panel.js",
+      "sha": "803d20789c0d05efa0e05e9fe73d5b33941939d7"
+    },
+    {
+      "path": "devices/siren.js",
+      "sha": "bfae0573a1fb60f298525a5fea9a7ed17b1862c1"
+    },
+    {
+      "path": "devices/smoke-alarm.js",
+      "sha": "d0a2cfa4ddd91ee8cc5e0dcd05055478511010fe"
+    },
+    {
+      "path": "devices/smoke-co-kiddie.js",
+      "sha": "6e3ca8929c03aa5f8155805fdfa40fade90df88e"
+    },
+    {
+      "path": "devices/smoke-co-listener.js",
+      "sha": "5cb72d695bd10e779750f2b38e4f2f449e9387e9"
+    },
+    {
+      "path": "devices/switch.js",
+      "sha": "e9a7cd3ef3a6bc99c92d347066197511947b3efb"
+    },
+    {
+      "path": "devices/temperature-sensor.js",
+      "sha": "a1b798b497ef0db1c99c7df968bbd9c188f3b6b9"
+    },
+    {
+      "path": "devices/thermostat.js",
+      "sha": "545980b4150cd283f7842871d5f229197a92d6ac"
+    },
+    {
+      "path": "devices/valve.js",
+      "sha": "6769896551eab3dcc5297c54ffb71c3aa645e0a8"
+    },
+    {
+      "path": "lib/config.js",
+      "sha": "324431a5a4ad5b6e66ed7cb95f3576db32ae2ce7"
+    },
+    {
+      "path": "lib/go2rtc.js",
+      "sha": "fcef3c59ef44857283df48b0df83e677c667998d"
+    },
+    {
+      "path": "lib/ring.js",
+      "sha": "8172719e59d98f13f24312ddfa0d80a0020e9491"
+    },
+    {
+      "path": "lib/state.js",
+      "sha": "eb584be3d6ed322574bf48e3bcb4574349e65af7"
+    },
+    {
+      "path": "lib/streaming/peer-connection.js",
+      "sha": "687fcb8d78c52b9efaf9b5a465f53fba38464b09"
+    },
+    {
+      "path": "lib/streaming/streaming-session.js",
+      "sha": "64b4d70613f3405679bedb8ca59fea9e42ae1db1"
+    },
+    {
+      "path": "lib/streaming/subscribed.js",
+      "sha": "7fe36c908ca145b7a466e776d4d29a00ef90480a"
+    },
+    {
+      "path": "lib/streaming/webrtc-connection.js",
+      "sha": "2d081747d9097afc04595585329ff672fd7e1213"
+    },
+    {
+      "path": "lib/utils.js",
+      "sha": "bf352614c812e0ef48f8818c91d7f98c7dbc9804"
+    }
+  ],
+  "adaptations": [
+    "lib/config.js uses in-memory configuration; original preserved as lib/upstream-config.js",
+    "devices/camera.js imports event-only video stubs; original reception and event-processing methods unchanged",
+    "lib/go2rtc.js disables media server; original preserved as lib/upstream-go2rtc.js"
+  ]
+}

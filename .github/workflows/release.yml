@@ -1,0 +1,31 @@
+name: Publish preview release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: preview-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --omit=dev
+      - run: npm pack
+      - run: node scripts/verify-package.cjs
+      - name: Publish tested preview package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          package="iobroker.ring-live-${version}.tgz"
+          sha256sum "$package" > SHA256SUMS.txt
+          gh release create "v${version}" "$package" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Ring Live ${version} — öffentliche Vorschau" --notes-file RELEASE_NOTES.md --prerelease

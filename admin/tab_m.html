@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ring-Kameras</title>
+  <link rel="stylesheet" href="cameras.css?v=0.10.5">
+  <script src="../../socket.io/socket.io.js" defer></script>
+  <script src="cameras.js?v=0.10.5" defer></script>
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">Ring Live</p><h1>Deine Kameras</h1><p>Aufnehmen, filtern und verwalten – in klar getrennten Bereichen.</p></div>
+    <button id="refresh" type="button">Ansicht aktualisieren</button>
+  </header>
+  <main>
+    <p id="connection" role="status">Verbindung zu ioBroker wird hergestellt …</p>
+    <p id="error" role="alert" hidden></p>
+    <p id="empty" hidden>Keine Kameras geladen. Prüfe, ob Ring Live gestartet und angemeldet ist.</p>
+    <div id="cameras" class="cameras"></div>
+  </main>
+  <footer>Bilder werden manuell oder bei eingeschaltetem Ereignisarchiv angefordert. Videos sind kurze Aufnahmen, die nach Abschluss abgespielt werden können. Ereigniszeit ist der Empfang der Meldung; Bildaufnahme und Bildempfang können davon abweichen.</footer>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <h1 id="delete-title">Auswahl löschen?</h1>
+    <p id="delete-description"></p>
+    <p>Die ausgewählten lokalen Dateien in ioBroker werden endgültig gelöscht. Aufnahmen in der Ring-App bleiben erhalten.</p>
+    <form method="dialog"><button value="cancel" autofocus>Abbrechen</button><button value="delete" class="danger">Endgültig löschen</button></form>
+  </dialog>
+  <template id="camera-template">
+    <article class="camera">
+      <div class="camera-heading"><h2></h2><p class="model"></p></div>
+      <figure>
+        <div class="preview"><p class="placeholder">Noch kein Bild vorhanden.</p><img hidden width="512" height="512" alt=""></div>
+        <figcaption><dl class="image-details preview-details"></dl></figcaption>
+      </figure>
+      <div class="actions"><label class="quality-label">Bildqualität<select class="quality"><option value="standard">Standard</option><option value="hd">HD / Livebild</option></select></label><button class="capture" type="button">Schnappschuss anfordern</button><a class="open" hidden target="_blank" rel="noopener noreferrer">Bild öffnen ↗</a></div>
+      <p class="hd-help" hidden>HD bezeichnet hier ein Bild aus dem Livestream, keine feste Pixelauflösung. Auflösung je nach Kamera; mehr Akku und Rechenleistung möglich.</p>
+      <p class="snapshot-status" role="status"></p>
+      <dl>
+        <div><dt>Batterie</dt><dd class="battery"></dd></div>
+        <div><dt>WLAN-Signal</dt><dd class="wifi"></dd></div>
+        <div><dt>Firmware</dt><dd class="firmware"></dd></div>
+        <div><dt>Zuletzt geklingelt</dt><dd class="press"></dd></div>
+        <div><dt>Letzte Bewegung</dt><dd class="motion"></dd></div>
+      </dl>
+      <details class="archive">
+        <summary>Ereignisbilder</summary>
+        <p class="archive-info"></p>
+        <p class="archive-status" role="status"></p>
+        <form class="archive-filter" aria-label="Bilder nach Zeitraum filtern">
+          <label>Zeitraum<select class="period" name="period"><option value="all">Alle Tage</option><option value="day">Ein Tag</option><option value="week">Eine Kalenderwoche</option></select></label>
+          <label>Datum<input class="period-date" name="date" type="date" disabled></label>
+          <button type="submit">Anzeigen</button>
+        </form>
+        <p class="filter-description"></p>
+        <div class="archive-selection">
+          <div class="selection-heading"><label><input class="select-visible" type="checkbox"> Diese Seite markieren</label><span class="selection-count" aria-live="polite"></span></div>
+          <button class="delete-selected" type="button" disabled>Auswahl löschen (0)</button>
+          <button class="delete-visible" type="button" disabled>Sichtbare löschen</button>
+        </div>
+        <p class="archive-empty" hidden>Keine Ereignisbilder vorhanden.</p><ol class="archive-list" role="list"></ol>
+        <nav class="archive-pages" aria-label="Bildseiten"><button class="archive-prev" type="button">← Neuere</button><span class="archive-page"></span><button class="archive-next" type="button">Ältere →</button></nav>
+      </details>
+      <details class="videos">
+        <summary>Videoaufnahmen mit Ton</summary>
+        <div class="video-heading-actions"><p class="video-info"></p><button class="record-video" type="button">Video aufnehmen</button></div>
+        <p class="video-status" role="status"></p>
+        <p>Kurze Aufnahme ab jetzt, kein laufendes Livebild. Ton nur, soweit die Kamera ihn liefert.</p>
+        <ol class="video-list" role="list"></ol>
+        <nav class="video-pages" aria-label="Videoseiten"><button class="video-prev" type="button">← Neuere</button><span class="video-page"></span><button class="video-next" type="button">Ältere →</button></nav>
+      </details>
+    </article>
+  </template>
+</body>
+</html>
