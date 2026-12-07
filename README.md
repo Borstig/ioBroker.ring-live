@@ -162,4 +162,4 @@ Das mitgelieferte Widget **Ring Live – Videoarchiv** zeigt gespeicherte Aufnah
 
 ### Videoanfang ab 0.13.0
 
-Die Aufnahme wartet auf ein vollständig empfangenes Schlüsselbild. Doppelte, zu späte und unvollständige Video-Pakete werden vor dem Decoder behandelt. Der Start kann dadurch später erfolgen; ohne geeignetes Startbild wird keine erfolgreiche Aufnahme gespeichert. Alte Videos bleiben unverändert. Neue numerische Zähler stehen unter Video.diagnostics. Am 07.12.2026 bestätigte der Nutzer mehrere neue Videoaufnahmen mit Version 0.13.0 ohne Bildfehler.
+Die Aufnahme wartet auf ein vollständig empfangenes Schlüsselbild. Doppelte, zu späte und unvollständige Video-Pakete werden vor dem Decoder behandelt. Der Start kann dadurch später erfolgen; ohne geeignetes Startbild wird keine erfolgreiche Aufnahme gespeichert. Alte Videos bleiben unverändert. Neue numerische Zähler stehen unter Video.diagnostics.
