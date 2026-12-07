@@ -31,7 +31,7 @@ try {
     const expected = fs.readdirSync(path.join(installed, 'test')).filter(name => name.endsWith('.test.js'));
     assert.ok(expected.length >= 19);
     const count = /(?:# |ℹ )tests (\d+)/.exec(output);
-    assert.ok(count && Number(count[1]) >= 96, 'Expected full test suite, not a zero-test discovery');
+    assert.ok(count && Number(count[1]) >= 101, 'Expected full test suite, not a zero-test discovery');
     console.log('Independent package installation: corrected tree, zero audit findings, full test suite passed.');
 } finally {
     fs.rmSync(temporary, { recursive: true, force: true });

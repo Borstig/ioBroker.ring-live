@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "ring-live",
-    "version": "0.10.5",
+    "version": "0.13.0",
     "titleLang": {
       "en": "Ring Live",
       "de": "Ring Live"
@@ -51,6 +51,26 @@
     },
     "icon": "ring-live.png",
     "news": {
+      "0.13.0": {
+        "de": "Video beginnt erst mit vollständig empfangenem Schlüsselbild; RTP-Pakete werden sortiert und entdoppelt.",
+        "en": "Video starts with a complete received key frame; RTP packets are reordered and deduplicated."
+      },
+      "0.12.1": {
+        "de": "Optionale kompakte Auswahl zwischen neuesten, Klingel- und Bewegungsbildern.",
+        "en": "Optional compact selection of newest, doorbell and motion images."
+      },
+      "0.12.0": {
+        "de": "Videoarchiv-Widget mit nativer Wiedergabe und Ton sowie lesbarer Archivliste für Visualisierungen.",
+        "en": "Video archive widget with native playback and audio plus read-only archive metadata for visualizations."
+      },
+      "0.11.1": {
+        "de": "Widget-Registrierung mit VIS-2 2.20.8 kompatibel gemacht.",
+        "en": "Made widget registration compatible with VIS-2 2.20.8."
+      },
+      "0.11.0": {
+        "de": "Kamerabild als Web Component für unterstützte Visualisierungen.",
+        "en": "Camera image web component for supported visualizations."
+      },
       "0.10.5": {
         "de": "Neues vom Nutzer bereitgestelltes Logo für Adapter und Kameraseite.",
         "en": "New user-supplied logo for adapter and camera page."
@@ -83,7 +103,11 @@
         "en": "Prepare initial public preview with documentation, tests and provenance.",
         "de": "Erste öffentliche Vorschau mit Dokumentation, Tests und Quellenhinweisen vorbereitet."
       }
-    }
+    },
+    "webComponents": [
+      "webcomponents/camera-image.json",
+      "webcomponents/video-archive.json"
+    ]
   },
   "native": {
     "refreshToken": "",

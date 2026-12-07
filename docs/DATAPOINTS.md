@@ -88,3 +88,13 @@ Unter `<Gerät>.Video`: `request` (`true`, `ack: false`) startet eine manuelle A
 - `ffmpegMissed`, `decoderErrors`, `jitterOverruns`, `delayFlushes`, `bufferLimited`: Zähler bekannter FFmpeg-Meldungen. Eine begrenzte Puffergröße allein beweist keinen Paketverlust.
 
 Es werden keine Sequenznummern, SSRCs, RTP-Zeitstempel, Videoinhalte, Netzwerkadressen oder Zugangsdaten ausgegeben. Rohzähler können wiederholte Zustellungen zählen. Fehlende beziehungsweise null Zähler beweisen für sich allein keine sichtbare Bildqualität.
+
+### Videoarchiv für Widgets (0.12.0)
+
+`<Gerät>.Video.archive` ist ein schreibgeschützter JSON-Zustand: `{ "version": 1, "available": true, "entries": [...] }`. Pro Kamera enthält er höchstens 200 vorhandene Einträge innerhalb der Aufbewahrungszeit, neueste zuerst. Einträge enthalten nur `file` (ioBroker-Dateipfad mit Instanzpräfix), `eventAt`, `receivedAt`, `kind` (`ding`, `motion`, `manual`), `duration` und `hasAudio`. Keine Ring-URL, Token, Schlüssel oder Videoinhalte.
+
+Speicherung, Wiederherstellung, Löschung und Bereinigung aktualisieren die Liste. Ist das Archiv nicht verfügbar, ist `available` falsch und `entries` leer. Lesen löst keine Aufnahme aus. Es gelten die Datenpunkt-Leserechte; für das Abspielen zusätzlich die Dateirechte und Anmeldung des Web- beziehungsweise Admin-Hosts.
+
+### Sauberer Videoanfang (0.13.0)
+
+Video.diagnostics enthält zusätzlich gateDuplicates (vor FFmpeg entfernte Doppelpakete), gateLate (zu spät verworfene Pakete), gateDroppedFrames (nicht freigegebene Bilder), gateKeyFrames (Freigaben ab vollständig empfangenem IDR), gateResyncs (Rücksetzungen bei Quell-/Pufferwechsel) und gateStartMs (Wartezeit bis zum ersten freigegebenen Bild). Auch diese Angaben sind ausschließlich begrenzte numerische Zähler, keine Bilddaten oder Zugangsdaten. Die bisherigen Roh-Paketzähler können weiterhin Übertragungsverluste zeigen, selbst wenn der lokale Decoder keine beschädigten Bilder mehr erhält.

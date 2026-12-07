@@ -1,0 +1,164 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+  "manifestVersion": 1,
+  "tag": "iob-ring-live-image",
+  "name": {
+    "de": "Ring Live – Kamerabild",
+    "en": "Ring Live – Camera image"
+  },
+  "description": {
+    "de": "Gespeicherte Kamerabilder mit automatischer Aktualisierung und optionaler Schnappschuss-Taste.",
+    "en": "Stored camera images with automatic updates and an optional snapshot button."
+  },
+  "icon": "../ring-live.png",
+  "module": "camera-image.js",
+  "size": {
+    "width": 400,
+    "height": 460
+  },
+  "settings": {
+    "type": "panel",
+    "items": {
+      "camera": {
+        "type": "objectId",
+        "types": "device",
+        "root": "ring-live",
+        "label": {
+          "de": "Ring-Live-Kamera",
+          "en": "Ring Live camera"
+        }
+      },
+      "source": {
+        "type": "select",
+        "default": "latest",
+        "label": {
+          "de": "Bildquelle",
+          "en": "Image source"
+        },
+        "options": [
+          {
+            "value": "latest",
+            "label": {
+              "de": "Neuestes Bild (Schnappschuss oder Ereignis)",
+              "en": "Newest image (snapshot or event)"
+            }
+          },
+          {
+            "value": "snapshot",
+            "label": {
+              "de": "Manueller Schnappschuss",
+              "en": "Manual snapshot"
+            }
+          },
+          {
+            "value": "doorbell",
+            "label": {
+              "de": "Letztes Klingelbild",
+              "en": "Last doorbell image"
+            }
+          },
+          {
+            "value": "motion",
+            "label": {
+              "de": "Letztes Bewegungsbild",
+              "en": "Last motion image"
+            }
+          }
+        ]
+      },
+      "caption": {
+        "type": "text",
+        "label": {
+          "de": "Eigener Titel (optional)",
+          "en": "Custom title (optional)"
+        }
+      },
+      "showTitle": {
+        "type": "checkbox",
+        "default": true,
+        "label": {
+          "de": "Titel anzeigen",
+          "en": "Show title"
+        }
+      },
+      "showTime": {
+        "type": "checkbox",
+        "default": true,
+        "label": {
+          "de": "Zeit anzeigen",
+          "en": "Show time"
+        }
+      },
+      "showSnapshot": {
+        "type": "checkbox",
+        "default": true,
+        "label": {
+          "de": "Schnappschuss-Taste anzeigen",
+          "en": "Show snapshot button"
+        },
+        "help": {
+          "de": "Fordert nur nach Tastendruck ein Standardbild an. Ereignisbilder werden separat im Adapter aktiviert.",
+          "en": "Requests a standard image only after a click. Enable event images separately in the adapter."
+        }
+      },
+      "fit": {
+        "type": "select",
+        "default": "contain",
+        "label": {
+          "de": "Bilddarstellung",
+          "en": "Image fit"
+        },
+        "options": [
+          {
+            "value": "contain",
+            "label": {
+              "de": "Vollständig",
+              "en": "Contain"
+            }
+          },
+          {
+            "value": "cover",
+            "label": {
+              "de": "Ausfüllen (beschneiden)",
+              "en": "Cover (crop)"
+            }
+          }
+        ]
+      },
+      "fileServer": {
+        "type": "select",
+        "default": "web",
+        "label": {
+          "de": "Dateizugriff",
+          "en": "File access"
+        },
+        "options": [
+          {
+            "value": "web",
+            "label": "VIS / Web"
+          },
+          {
+            "value": "admin",
+            "label": "ioBroker Admin"
+          }
+        ],
+        "help": {
+          "de": "Für VIS den Web-Adapter verwenden. Nur bei Einbettung im Admin auf ioBroker Admin umstellen.",
+          "en": "Use the web adapter for VIS. Choose Admin only when embedding in ioBroker Admin."
+        }
+      },
+      "showSourcePicker": {
+        "type": "checkbox",
+        "default": false,
+        "label": {
+          "de": "Bildquelle im Widget auswählen",
+          "en": "Select image source in the widget"
+        },
+        "help": {
+          "de": "Eine kompakte Auswahl für Neuestes, Klingeln und Bewegung. Der Wechsel löst keine Aufnahme aus.",
+          "en": "A compact choice of newest, doorbell and motion images. Switching does not trigger a capture."
+        }
+      }
+    }
+  }
+}

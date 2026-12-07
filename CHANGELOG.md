@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.13.0 — Sauberer Videoanfang
+
+- Video-RTP vor FFmpeg entdoppeln und in begrenzter Warteschlange sortieren.
+- Aufnahme erst ab vollständig empfangenem IDR-Schlüsselbild mit bekannten H.264-Parametern; abhängige Bilder nach Verlust nicht beschädigt weitercodieren.
+- Audio-Vorlauf zum ersten Bild ausrichten, Fehler-Verdeckung im Decoder deaktivieren und zusätzliche numerische Diagnose bereitstellen.
+- Keine neue Anmeldung, Abhängigkeit, globale Netzwerkeinstellung oder Änderung der Klingelereignisse. Hardwaretest mit neuer Aufnahme erforderlich.
+
+## 0.12.1 — Kompakte Bildquellen-Auswahl
+
+- Optional eine Auswahlliste für Neuestes, Klingeln und Bewegung über dem vorhandenen Bild.
+- Kein zusätzlicher Bildabruf beim Wechsel; keine Änderung an Videoarchiv oder Aufnahme-Einstellungen.
+
+## 0.12.0 — Videoarchiv-Widget
+
+- Web Component für gespeicherte Videos: Ereignis-/Datumauswahl, native Wiedergabe mit Ton und separates Öffnen.
+- Kein automatischer Aufnahme-/Wiedergabestart; neue Einträge erhalten die laufende Auswahl.
+- Medien werden beim Verlassen freigegeben; im Editor keine Videoquelle.
+- `Video.archive` ergänzt ausschließlich lesbare, begrenzte Metadaten unter den vorhandenen Datenpunktrechten.
+- Kamerabild, Klingelerkennung, Aufnahme- und Löschwege bleiben erhalten.
+
+## 0.11.1 — Widget in VIS-2 2.20.8 auffindbar
+
+- Manifest-Dateipfad statt neuem Objektformat registrieren, das VIS-2 2.20.8 überspringt.
+- Build und Regressionstest sichern die Kompatibilität. Kein Eingriff in Klingel- oder Medienempfang.
+
+## 0.11.0 — Kamerabild-Widget
+
+- Web Component für unterstützte Visualisierungen: Kameraauswahl, automatischer Bildwechsel, Bildquellen, Zeitanzeige und optionale Standard-Schnappschuss-Taste.
+- Keine Bildanforderung beim Öffnen, kein Kamera-Polling und keine Schreibaktionen im Editor.
+- Theme-Anpassung, Tastaturfokus und begrenzte Dateipfade unter Berücksichtigung von Reverse-Proxy-Präfixen.
+- Empfangskern und Klingelimpulse unverändert.
+
 ## 0.10.5 — Neues Logo
 
 - Vom Nutzer bereitgestelltes Logo für Adapter und Ring-Kameras übernommen.

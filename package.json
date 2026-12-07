@@ -1,6 +1,6 @@
 {
   "name": "iobroker.ring-live",
-  "version": "0.10.5",
+  "version": "0.13.0",
   "description": "Ring cameras, doorbell and motion events, and snapshots for ioBroker",
   "main": "main.js",
   "license": "MIT",
@@ -10,7 +10,9 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "prepack": "node scripts/prepare-bundle.cjs",
-    "postpack": "node scripts/restore-bundle.cjs"
+    "postpack": "node scripts/restore-bundle.cjs",
+    "build:widgets": "node scripts/build-widgets.mjs",
+    "test:widgets": "node --test test/widgets/*.test.mjs"
   },
   "files": [
     "main.js",
@@ -27,7 +29,8 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
-    "scripts/"
+    "scripts/",
+    "src-widgets/"
   ],
   "dependencies": {
     "@iobroker/adapter-core": "3.4.3",
@@ -35,9 +38,9 @@
     "chalk": "5.6.2",
     "date-fns": "4.1.0",
     "debug": "4.4.3",
-    "write-file-atomic": "7.0.1",
+    "ffmpeg-for-homebridge": "2.2.2",
     "werift": "0.22.9",
-    "ffmpeg-for-homebridge": "2.2.2"
+    "write-file-atomic": "7.0.1"
   },
   "author": "Borstig",
   "repository": {
@@ -67,5 +70,10 @@
     "@tsightler/ring-client-api",
     "werift",
     "ffmpeg-for-homebridge"
-  ]
+  ],
+  "devDependencies": {
+    "@iobroker/web-components": "0.8.0",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4"
+  }
 }

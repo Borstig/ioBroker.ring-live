@@ -1,6 +1,6 @@
 # ioBroker Ring Live
 
-Independent community adapter for Ring doorbells and cameras. Public preview 0.10.5; not an official Ring/Amazon product and not yet published to npm or the ioBroker adapter repository.
+Independent community adapter for Ring doorbells and cameras. Public preview 0.13.0; not an official Ring/Amazon product and not yet published to npm or the ioBroker adapter repository.
 
 Features include doorbell and motion pulses, event-ID deduplication, login with 2FA in ioBroker Admin, encrypted session persistence, device information, snapshots, an optional image archive.
 
@@ -26,4 +26,10 @@ Version 0.10.2 aligns the first three control rows to a shared three-column grid
 
 0.10.3 groups secondary image metadata under expandable details while retaining the complete original timestamps.
 
-Version 0.10.5 increases the per-recording SDP/RTP reorder queue and waiting time, requests a larger FFmpeg socket buffer and exposes numeric-only video packet/decoder counters. No NAS-wide kernel or network configuration is changed. Local UDP integration tests recover delayed and duplicated packets without decoder errors; actual Ring/NAS verification is still required.
+Version 0.13.0 increases the per-recording SDP/RTP reorder queue and waiting time, requests a larger FFmpeg socket buffer and exposes numeric-only video packet/decoder counters. No NAS-wide kernel or network configuration is changed. Local UDP integration tests recover delayed and duplicated packets without decoder errors; actual Ring/NAS verification is still required.
+
+## Camera image widget (0.13.0)
+
+An included ioBroker web component shows stored camera images and optionally requests a standard snapshot after a click. Requires a host with ioBroker Web Component support (VIS 1.6.1 or a compatible VIS-2 version). No periodic camera polling and no write actions in edit mode. Actual VIS integration is pending; see [widget setup](WIDGETS.md).
+
+The included **Ring Live – Video archive** component selects stored recordings and uses native video/audio controls. No automatic recording or playback; new entries do not interrupt the selected clip. The read-only `Video.archive` state provides bounded metadata without credentials. Actual browser playback validation remains pending.

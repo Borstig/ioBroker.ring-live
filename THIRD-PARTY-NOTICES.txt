@@ -45,3 +45,7 @@ the binary and its codecs have their own licensing terms.
 Security fork source: https://github.com/eggjs/node-ip
 Package @eggjs/ip 2.1.0 (MIT); original copyright notices remain in the package.
 Tar source: https://github.com/isaacs/node-tar, package tar 8.1.2 (ISC).
+
+The camera widget bundles @iobroker/web-components 0.8.0 (MIT), ioBroker contributors.
+Source: https://github.com/ioBroker/web-components
+License: docs/licenses/iobroker-web-components-MIT.txt

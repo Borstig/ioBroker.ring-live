@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+  "manifestVersion": 1,
+  "tag": "iob-ring-live-videos",
+  "name": { "de": "Ring Live – Videoarchiv", "en": "Ring Live – Video archive" },
+  "description": { "de": "Gespeicherte Videoaufnahmen mit nativer Wiedergabe und Ton. Keine automatische Aufnahme oder Wiedergabe.", "en": "Stored recordings with native video and audio playback. No automatic recording or playback." },
+  "icon": "../ring-live.png",
+  "module": "video-archive.js",
+  "size": { "width": 400, "height": 460 },
+  "settings": { "type": "panel", "items": {
+    "camera": { "type": "objectId", "types": "device", "root": "ring-live", "label": { "de": "Ring-Live-Kamera", "en": "Ring Live camera" } },
+    "caption": { "type": "text", "label": { "de": "Eigener Titel (optional)", "en": "Custom title (optional)" } },
+    "showTitle": { "type": "checkbox", "default": true, "label": { "de": "Titel anzeigen", "en": "Show title" } },
+    "showInfo": { "type": "checkbox", "default": true, "label": { "de": "Tonspur und Dauer anzeigen", "en": "Show audio track and duration" } },
+    "showOpen": { "type": "checkbox", "default": true, "label": { "de": "Link zum separaten Öffnen anzeigen", "en": "Show link to open separately" } },
+    "fileServer": { "type": "select", "default": "web", "label": { "de": "Dateizugriff", "en": "File access" }, "options": [ { "value": "web", "label": "VIS / Web" }, { "value": "admin", "label": "ioBroker Admin" } ], "help": { "de": "Für VIS den Web-Adapter verwenden. Nur bei Einbettung im Admin auf ioBroker Admin umstellen.", "en": "Use the web adapter for VIS. Choose Admin only when embedding in ioBroker Admin." } }
+  } }
+}

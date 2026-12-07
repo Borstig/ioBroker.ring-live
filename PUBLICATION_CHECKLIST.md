@@ -1,3 +1,18 @@
+# Lokaler Prüfstand 0.13.0
+
+Video-Startschutz mit begrenzter Paketwarteschlange, vollständigem IDR und Audio-Vorlauf ergänzt. Klingel- und Widgetcode unverändert. 101 Backend- und 8 Widgettests unter Node.js 22 und 24 erfolgreich; unabhängige Paketinstallation und Abhängigkeitsprüfung ohne bekannte Befunde. Nutzer bestätigte am 07.12.2026 mehrere neue Videoaufnahmen ohne Bildfehler. Die folgenden Abschnitte dokumentieren frühere Prüfstände.
+
+# Lokaler Prüfstand 0.12.0
+
+Videoarchiv-Widget und begrenzte, schreibgeschützte Archivmetadaten ergänzt. Aufnahme- und Klingeltransport unverändert. Praktische Wiedergabeprüfung steht aus. Noch kein neues GitHub-Release.
+
+# Lokaler Prüfstand 0.11.0
+
+- Kamerabild-Widget: vier lokale Tests, offizielles Manifest und Registrierung geprüft.
+- Empfang und Medienmodule gegenüber 0.10.5 unverändert; 96 Regressionstests bestanden.
+- Praktischer VIS-/VIS-2-Test noch ausstehend.
+- 0.11.0 lokal vorbereitet, noch nicht auf GitHub veröffentlicht.
+
 # Veröffentlichung: Prüfstand und nächste Schritte
 
 Stand: 05.12.2026. **Für die öffentliche GitHub-Vorschau vorbereitet; noch nicht auf npm veröffentlicht.**

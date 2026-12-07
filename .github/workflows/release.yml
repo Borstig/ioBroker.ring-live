@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
+      - run: npm run build:widgets
+      - run: npm run test:widgets
       - run: npm test
       - run: npm audit --omit=dev
       - run: npm pack

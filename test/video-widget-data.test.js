@@ -1,0 +1,31 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { VideoLibrary } = require('../lib/video-library');
+test('widget archive publishes bounded camera-local metadata without recording or leaking private fields', async () => {
+    const now = 1796500000000, states = new Map(), definitions = new Map(); let requests = 0;
+    const adapter = { namespace:'ring-live.0', log:{debug(){}}, async extendObjectAsync(id,obj){definitions.set(id,obj);}, async setStateAsync(id,val){states.set(id,val);} };
+    const lib = new VideoLibrary(adapter, '/unused', ()=>{requests++;}, {}, {now:()=>now});
+    lib.available = true;
+    await lib.create('doorbell_1');
+    assert.equal(definitions.get('doorbell_1.Video.archive').common.write,false);
+    assert.deepEqual(JSON.parse(states.get('doorbell_1.Video.archive')), {version:1,available:true,entries:[]});
+    const entry=(id,time)=>({deviceId:id,file:`videos/${id}_${time}_12345678-1234-1234-1234-123456789012.mp4`,eventAt:time,receivedAt:time+10,duration:10,hasAudio:true,bytes:100,kind:'ding',privateToken:'must-not-leak'});
+    lib.entries=[entry('doorbell_1',now-9*86400000),entry('doorbell_2',now),...Array.from({length:205},(_,i)=>entry('doorbell_1',now-205000+i*1000))];
+    await lib.publish('doorbell_1');
+    const raw=states.get('doorbell_1.Video.archive'),data=JSON.parse(raw);
+    assert.equal(data.entries.length,200);
+    assert.ok(data.entries[0].eventAt>data.entries[199].eventAt);
+    assert.ok(data.entries.every(e=>e.file.startsWith('ring-live.0/videos/doorbell_1_')));
+    assert.deepEqual(Object.keys(data.entries[0]).sort(), ['duration','eventAt','file','hasAudio','kind','receivedAt'].sort());
+    assert.ok(!raw.includes('must-not-leak'));assert.ok(raw.length<128000);assert.equal(requests,0);
+    lib.entries=[];await lib.publish('doorbell_1');assert.equal(JSON.parse(states.get('doorbell_1.Video.archive')).entries.length,0);
+    lib.available=false;lib.entries=[entry('doorbell_1',now)];await lib.publish('doorbell_1');
+    assert.deepEqual(JSON.parse(states.get('doorbell_1.Video.archive')), {version:1,available:false,entries:[]});
+    // Failed persistence must not leave the widget advertising removed files.
+    lib.available=true;lib.entries=[entry('doorbell_1',now)];lib.remove=async()=>{};lib.save=async()=>{throw Error('storage failed');};
+    await assert.rejects(lib.deleteEntry('doorbell_1',lib.entries[0].file.slice(7),true));
+    assert.equal(JSON.parse(states.get('doorbell_1.Video.archive')).available,false);
+    lib.available=true;lib.entries=[entry('doorbell_1',now-9*86400000)];lib.cleanup();await lib.queue;
+    assert.equal(JSON.parse(states.get('doorbell_1.Video.archive')).available,false);
+});

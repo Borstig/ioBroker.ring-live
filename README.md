@@ -4,7 +4,7 @@
 
 Ring-Türklingeln und Kameras in ioBroker: Klingeltastendruck, Bewegung, Geräteinformationen und Schnappschüsse – mit direkter Anmeldung einschließlich 2FA in den Adaptereinstellungen.
 
-**Öffentliche Vorschau 0.10.5.** Dies ist ein unabhängiges Community-Projekt. Es besteht keine Verbindung zu Ring/Amazon oder eine offizielle Freigabe durch diese Unternehmen. Die Installation erfolgt über die GitHub-Releases. Der Adapter ist noch nicht im ioBroker-Adapterverzeichnis oder auf npm veröffentlicht.
+**Öffentliche Vorschau 0.13.0.** Dies ist ein unabhängiges Community-Projekt. Es besteht keine Verbindung zu Ring/Amazon oder eine offizielle Freigabe durch diese Unternehmen. Die Installation erfolgt über die GitHub-Releases. Der Adapter ist noch nicht im ioBroker-Adapterverzeichnis oder auf npm veröffentlicht.
 
 [English introduction](docs/README.en.md) · [Datenpunkte](docs/DATAPOINTS.md) · [Technik und Herkunft](docs/ARCHITECTURE.md) · [Änderungen](CHANGELOG.md) · [Mitwirken](CONTRIBUTING.md)
 
@@ -38,7 +38,7 @@ Die angegebenen Mindestversionen sind Paketanforderungen, keine Zusage, dass jed
 ## Installation der Vorschau
 
 1. Ein ioBroker-Backup einschließlich Instanzdaten und Systemkonfiguration erstellen.
-2. Die Datei `iobroker.ring-live-0.10.5.tgz` aus einem freigegebenen GitHub-Release herunterladen.
+2. Die Datei `iobroker.ring-live-0.13.0.tgz` aus einem freigegebenen GitHub-Release herunterladen.
 3. Im ioBroker Admin die manuelle Adapterinstallation öffnen und das lokale Paket installieren. Falls keine Instanz angelegt wird, eine Instanz von `ring-live` hinzufügen.
 4. Die Instanz starten, auch wenn noch keine Anmeldung gespeichert ist.
 5. Die Einstellungen öffnen und sich wie unten beschrieben anmelden.
@@ -49,7 +49,7 @@ Alternative für erfahrene Nutzer auf dem ioBroker-Host:
 
 ```bash
 cd /opt/iobroker
-npm install /absoluter/pfad/iobroker.ring-live-0.10.5.tgz
+npm install /absoluter/pfad/iobroker.ring-live-0.13.0.tgz
 iobroker upload ring-live
 # Nur wenn noch keine Instanz existiert:
 iobroker add ring-live
@@ -151,3 +151,15 @@ Der SDP/RTP-Eingang von FFmpeg verwendet eine Sortierwarteschlange mit 2048 Pake
 Unter `<Gerät>.Video.diagnostics` stehen nach einem Abruf ausschließlich numerische Paket-/Decoderzähler. Die Beobachtung verändert keine empfangenen Medienpakete. FFmpeg-Textausgaben werden nur flüchtig auf bekannte Fehlermuster geprüft und nicht gespeichert oder ausgegeben. Kamera-Namen, SDP, IPs, Schlüssel, Token und Bilddaten werden nicht in diesen Bericht übernommen. Die Zähler gelten für den letzten Videoabruf seit Adapterstart.
 
 Lokaler Vergleich mit synthetischem Video über die echte StreamingSession- und UDP-Weiterleitung des festgeschriebenen Ring-Clients: Jede 15. Videonachricht wurde um 300 ms verzögert, jede 30. zusätzlich dupliziert. Die ursprüngliche Pufferung führte zu vermissten Paketen und Decoderfehlern; mit der Korrektur blieben beide Werte bei null. Das ist ein reproduzierbarer Test dieses Übertragungsschritts, noch kein Nachweis für eine fehlerfreie Aufnahme auf jeder Ring-/NAS-Installation. Eine neue Aufnahme am Gerät ist erforderlich; alte Clips bleiben unverändert.
+
+## Kamerabild-Widget (0.13.0)
+
+Der Adapter liefert eine Web Component für unterstützte Visualisierungen mit: Kameraauswahl, gespeicherte Bilder, automatische Aktualisierung und optionale Standard-Schnappschuss-Taste. Einrichtung und Grenzen stehen in [WIDGETS.md](docs/WIDGETS.md).
+
+## Videoarchiv-Widget (0.13.0)
+
+Das mitgelieferte Widget **Ring Live – Videoarchiv** zeigt gespeicherte Aufnahmen mit Datum und Ereignisart. Native Videosteuerung mit Ton, Auswahl älterer Aufnahmen und optionales separates Öffnen. Kein automatischer Aufnahme- oder Wiedergabestart. Neue Einträge unterbrechen die gewählte Aufnahme nicht. Einrichtung: [Widgets](docs/WIDGETS.md).
+
+### Videoanfang ab 0.13.0
+
+Die Aufnahme wartet auf ein vollständig empfangenes Schlüsselbild. Doppelte, zu späte und unvollständige Video-Pakete werden vor dem Decoder behandelt. Der Start kann dadurch später erfolgen; ohne geeignetes Startbild wird keine erfolgreiche Aufnahme gespeichert. Alte Videos bleiben unverändert. Neue numerische Zähler stehen unter Video.diagnostics. Am 07.12.2026 bestätigte der Nutzer mehrere neue Videoaufnahmen mit Version 0.13.0 ohne Bildfehler.
