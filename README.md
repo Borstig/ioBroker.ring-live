@@ -43,7 +43,7 @@ Die angegebenen Mindestversionen sind Paketanforderungen, keine Zusage, dass jed
 4. Die Instanz starten, auch wenn noch keine Anmeldung gespeichert ist.
 5. Die Einstellungen öffnen und sich wie unten beschrieben anmelden.
 
-Die Node-Abhängigkeiten werden bei der Paketinstallation über npm aufgelöst. Ring-Konto, 2FA und gegebenenfalls FFmpeg sind die oben beschriebenen Voraussetzungen. Es gibt keinen automatischen Eingriff in andere Ring-Adapter, Container oder Telefon-Skripte.
+Die Node-Abhängigkeiten werden bei der Paketinstallation über npm aufgelöst. Ring-Konto, 2FA und gegebenenfalls FFmpeg sind die oben beschriebenen Voraussetzungen. Es gibt keinen automatischen Eingriff in andere Ring-Adapter oder Container.
 
 Alternative für erfahrene Nutzer auf dem ioBroker-Host:
 
@@ -86,7 +86,7 @@ Voreinstellungen: **7 Tage**, **250 MiB insgesamt**, **30 Sekunden Mindestabstan
 
 Die Bereinigung erfolgt beim Start, vor neuen Bildern und stündlich. Älteste Bilder werden zuerst entfernt. Ausschalten beendet neue Aufnahmen; bestehende Bilder unterliegen weiterhin den Grenzen. Einzelne Archivbilder lassen sich nach Bestätigung löschen. Manuelle Schnappschüsse sind vom Archiv getrennt und werden in zwei wechselnden Dateien gespeichert.
 
-Bildabrufe laufen getrennt von der Klingelweiterleitung. Ein fehlgeschlagenes Bild soll einen Klingelimpuls nicht verzögern.
+Bildabrufe laufen getrennt vom Klingelimpuls. Ein fehlgeschlagenes Bild soll einen Klingelimpuls nicht verzögern.
 
 ## Bilder nach Zeitraum filtern und gesammelt löschen
 
@@ -150,7 +150,7 @@ Der SDP/RTP-Eingang von FFmpeg verwendet eine Sortierwarteschlange mit 2048 Pake
 
 Unter `<Gerät>.Video.diagnostics` stehen nach einem Abruf ausschließlich numerische Paket-/Decoderzähler. Die Beobachtung verändert keine empfangenen Medienpakete. FFmpeg-Textausgaben werden nur flüchtig auf bekannte Fehlermuster geprüft und nicht gespeichert oder ausgegeben. Kamera-Namen, SDP, IPs, Schlüssel, Token und Bilddaten werden nicht in diesen Bericht übernommen. Die Zähler gelten für den letzten Videoabruf seit Adapterstart.
 
-Lokaler Vergleich mit synthetischem Video über die echte StreamingSession- und UDP-Weiterleitung des festgeschriebenen Ring-Clients: Jede 15. Videonachricht wurde um 300 ms verzögert, jede 30. zusätzlich dupliziert. Die ursprüngliche Pufferung führte zu vermissten Paketen und Decoderfehlern; mit der Korrektur blieben beide Werte bei null. Das ist ein reproduzierbarer Test dieses Übertragungsschritts, noch kein Nachweis für eine fehlerfreie Aufnahme auf jeder Ring-/NAS-Installation. Eine neue Aufnahme am Gerät ist erforderlich; alte Clips bleiben unverändert.
+Lokaler Vergleich mit synthetischem Video über die echte StreamingSession- und UDP-Weiterleitung des festgeschriebenen Ring-Clients: Jede 15. Videonachricht wurde um 300 ms verzögert, jede 30. zusätzlich dupliziert. Die ursprüngliche Pufferung führte zu vermissten Paketen und Decoderfehlern; mit der Korrektur blieben beide Werte bei null. Das ist ein reproduzierbarer Test dieses Übertragungsschritts, noch kein Nachweis für eine fehlerfreie Aufnahme auf jeder Ring-Installation. Eine neue Aufnahme am Gerät ist erforderlich; alte Clips bleiben unverändert.
 
 ## Kamerabild-Widget (0.13.0)
 
