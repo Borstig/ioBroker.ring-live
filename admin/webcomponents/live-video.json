@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+  "manifestVersion": 1,
+  "tag": "iob-ring-live-stream",
+  "name": {
+    "de": "Ring Live – Livevideo mit Ton",
+    "en": "Ring Live – Live video with audio"
+  },
+  "description": {
+    "de": "Livevideo auf Knopfdruck, mit Kameraton und Stoppfunktion. Maximal zwei Minuten, ohne Aufzeichnung.",
+    "en": "Live video on demand with camera audio and stop control. Up to two minutes, without recording."
+  },
+  "icon": "../ring-live.png",
+  "module": "live-video.js",
+  "size": {
+    "width": 400,
+    "height": 400
+  },
+  "settings": {
+    "type": "panel",
+    "items": {
+      "camera": {
+        "type": "objectId",
+        "types": "device",
+        "root": "ring-live",
+        "label": {
+          "de": "Ring-Live-Kamera",
+          "en": "Ring Live camera"
+        }
+      },
+      "caption": {
+        "type": "text",
+        "label": {
+          "de": "Eigener Titel (optional)",
+          "en": "Custom title (optional)"
+        }
+      },
+      "showTitle": {
+        "type": "checkbox",
+        "default": true,
+        "label": {
+          "de": "Titel anzeigen",
+          "en": "Show title"
+        }
+      }
+    }
+  }
+}

@@ -1,9 +1,7 @@
-# Ring Live 0.13.0 — Sauberer Videoanfang
+# Ring Live 0.14.0 — Livevideo mit Ton
 
-Video beginnt erst ab einem vollständig empfangenen Schlüsselbild. Doppelte und zu spät eintreffende Video-RTP-Pakete werden vor FFmpeg abgefangen; unvollständige Bilder und danach unbrauchbare Referenzbilder werden verworfen. Ein begrenzter Audio-Vorlauf berücksichtigt den gemeinsamen Start. Es werden keine festen Sekunden aus einer fertigen Aufnahme geschnitten.
+Lokaler Entwicklungsstand, noch nicht als Release freigegeben.
 
-Der Aufnahmestart kann später erfolgen. Ohne geeignetes Startbild wird die Aufnahme als fehlgeschlagen gemeldet. Die Ursache verlorener Funk-/Netzwerkpakete wird damit nicht automatisch beseitigt; zusätzliche Diagnosezähler zeigen die gefilterten Daten.
+Livevideo mit Kameraton auf Knopfdruck in der Kameraseite und als eigenes VIS-2-Widget. Stopp beim Verlassen, nach spätestens zwei Minuten oder bei ausbleibendem Lebenszeichen. Keine Aufnahme und kein Browsermikrofon. Bestehende Bilder, Videos und Klingelimpulse bleiben erhalten.
 
-Klingelerkennung, Kamerawidgets, Anmeldung und globale NAS-Netzwerkeinstellungen bleiben unberührt. Die kompakte Bildquellen-Auswahl aus 0.12.1 ist enthalten. Nur neue Aufnahmen können profitieren; alte Clips bleiben unverändert. Am 07.12.2026 bestätigte der Nutzer mehrere neue Videoaufnahmen mit dieser Version ohne Bildfehler.
-
-Veröffentlichung als GitHub-Vorschau; weiterhin nicht auf npm oder im ioBroker-Adapterverzeichnis.
+Direkte UDP-Erreichbarkeit zwischen Browser und ioBroker sowie ein kompatibles H.264-Profil sind erforderlich. Keine Routerfreigaben oder TURN-Relays werden eingerichtet. Ein realer Ring-/Browser-Test steht noch aus.

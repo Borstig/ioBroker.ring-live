@@ -29,9 +29,9 @@ test('manifest and adapter registration match the official contract', async () =
     const manifest = JSON.parse(await readFile(new URL('../../admin/webcomponents/camera-image.json', import.meta.url)));
     assert.equal(checkManifest(manifest), null);
     const pkg = JSON.parse(await readFile(new URL('../../io-package.json', import.meta.url)));
-    assert.deepEqual(pkg.common.webComponents, ['webcomponents/camera-image.json', 'webcomponents/video-archive.json']);
+    assert.deepEqual(pkg.common.webComponents, ['webcomponents/camera-image.json', 'webcomponents/video-archive.json', 'webcomponents/live-video.json']);
     const sources = getWebComponentSources([{ _id: 'system.adapter.ring-live.0', common: pkg.common }], 'https://example.test/iobroker/vis-2/edit.html');
-    assert.equal(sources.length, 2);
+    assert.equal(sources.length, 3);
     assert.equal(sources[0].url, 'https://example.test/iobroker/adapter/ring-live/webcomponents/camera-image.json');
 });
 

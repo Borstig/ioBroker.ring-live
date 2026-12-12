@@ -112,6 +112,17 @@ class RingLive extends utils.Adapter {
     }
 
     async loginMessage(message) {
+        if (['ringLiveStart','ringLivePulse','ringLiveStop'].includes(message?.command)) {
+            if(!message.callback||!/^system\.adapter\.(admin|web|vis-2)\.[0-9]+$/.test(message.from||''))return;
+            let response={status:'unavailable'};
+            const {id,owner,key,sdp}=message.message||{};
+            if(!this.stopping&&validId(id)&&this.knownDevices.has(id)&&/^[a-f0-9-]{36}$/.test(owner||'')) {
+                const action={ringLiveStart:'start',ringLivePulse:'pulse',ringLiveStop:'stop'}[message.command];
+                try{response=await this.transport?.requestLive(action,{id,owner,key,sdp})||response;}catch{}
+            }
+            if(!this.stopping)this.sendTo(message.from,message.command,response,message.callback);
+            return;
+        }
         if (!message?.callback || !/^system\.adapter\.admin\.\d+$/.test(message.from || '')) return;
         if (!['ringLogin', 'ringLoginCode', 'ringLoginCancel', 'ringDashboard', 'ringDashboardSnapshot', 'ringArchive', 'ringArchiveDelete', 'ringArchiveDeleteMany', 'ringCameraOptions', 'ringVideoRecord', 'ringVideos', 'ringVideoDelete'].includes(message.command)) return;
         let response;

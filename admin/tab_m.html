@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ring-Kameras</title>
-  <link rel="stylesheet" href="cameras.css?v=0.13.0">
+  <link rel="stylesheet" href="cameras.css?v=0.14.0">
   <script src="../../socket.io/socket.io.js" defer></script>
-  <script src="cameras.js?v=0.13.0" defer></script>
+  <script src="live-player.js?v=0.14.0" defer></script>
+  <script src="cameras.js?v=0.14.0" defer></script>
 </head>
 <body>
   <header>
@@ -19,7 +20,7 @@
     <p id="empty" hidden>Keine Kameras geladen. Prüfe, ob Ring Live gestartet und angemeldet ist.</p>
     <div id="cameras" class="cameras"></div>
   </main>
-  <footer>Bilder werden manuell oder bei eingeschaltetem Ereignisarchiv angefordert. Videos sind kurze Aufnahmen, die nach Abschluss abgespielt werden können. Ereigniszeit ist der Empfang der Meldung; Bildaufnahme und Bildempfang können davon abweichen.</footer>
+  <footer>Bilder werden manuell oder bei eingeschaltetem Ereignisarchiv angefordert. Livevideo mit Ton startet auf Knopfdruck. Gespeicherte Videos lassen sich nach Abschluss abspielen. Ereigniszeit ist der Empfang der Meldung; Bildaufnahme und Bildempfang können davon abweichen.</footer>
   <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
     <h1 id="delete-title">Auswahl löschen?</h1>
     <p id="delete-description"></p>
@@ -61,6 +62,11 @@
         <p class="archive-empty" hidden>Keine Ereignisbilder vorhanden.</p><ol class="archive-list" role="list"></ol>
         <nav class="archive-pages" aria-label="Bildseiten"><button class="archive-prev" type="button">← Neuere</button><span class="archive-page"></span><button class="archive-next" type="button">Ältere →</button></nav>
       </details>
+      <section class="live-view" aria-label="Livevideo mit Ton">
+        <div class="video-heading-actions"><h3>Livevideo mit Ton</h3><button class="live-start" type="button">Live ansehen</button><button class="live-stop" type="button" hidden>Live beenden</button></div>
+        <video class="live-player" controls playsinline hidden aria-label="Livevideo der Kamera mit Ton"></video>
+        <p class="live-status" role="status">Livevideo mit Ton · endet nach spätestens 2 Minuten.</p>
+      </section>
       <details class="videos">
         <summary>Videoaufnahmen mit Ton</summary>
         <div class="video-heading-actions"><p class="video-info"></p><button class="record-video" type="button">Video aufnehmen</button></div>

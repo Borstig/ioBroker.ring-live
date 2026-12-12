@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0 — Livevideo mit Ton
+
+- Empfangsseitiger WebRTC-Livestream mit Ton in der Kameraseite und eigenem VIS-2-Widget.
+- Manueller Start/Stopp, maximal zwei Minuten und begrenzte Lebenszeichenfrist.
+- Gemeinsamer Medienplatz mit HD und Videoaufnahme, ohne Änderung an Klingelimpulsen.
+- Kein Browsermikrofon, keine Live-Aufzeichnung und keine dauerhaft gespeicherten Signalisierungsdaten.
+- H.264-Profil- und Audiocodec-Prüfung vor dem Weiterleiten.
+
+
 ## 0.13.0 — Sauberer Videoanfang
 
 - Video-RTP vor FFmpeg entdoppeln und in begrenzter Warteschlange sortieren.

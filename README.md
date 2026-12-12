@@ -4,7 +4,7 @@
 
 Ring-Türklingeln und Kameras in ioBroker: Klingeltastendruck, Bewegung, Geräteinformationen und Schnappschüsse – mit direkter Anmeldung einschließlich 2FA in den Adaptereinstellungen.
 
-**Öffentliche Vorschau 0.13.0.** Dies ist ein unabhängiges Community-Projekt. Es besteht keine Verbindung zu Ring/Amazon oder eine offizielle Freigabe durch diese Unternehmen. Die Installation erfolgt über die GitHub-Releases. Der Adapter ist noch nicht im ioBroker-Adapterverzeichnis oder auf npm veröffentlicht.
+**Öffentliche Vorschau 0.14.0.** Dies ist ein unabhängiges Community-Projekt. Es besteht keine Verbindung zu Ring/Amazon oder eine offizielle Freigabe durch diese Unternehmen. Die Installation erfolgt über die GitHub-Releases. Der Adapter ist noch nicht im ioBroker-Adapterverzeichnis oder auf npm veröffentlicht.
 
 [English introduction](docs/README.en.md) · [Datenpunkte](docs/DATAPOINTS.md) · [Technik und Herkunft](docs/ARCHITECTURE.md) · [Änderungen](CHANGELOG.md) · [Mitwirken](CONTRIBUTING.md)
 
@@ -38,7 +38,7 @@ Die angegebenen Mindestversionen sind Paketanforderungen, keine Zusage, dass jed
 ## Installation der Vorschau
 
 1. Ein ioBroker-Backup einschließlich Instanzdaten und Systemkonfiguration erstellen.
-2. Die Datei `iobroker.ring-live-0.13.0.tgz` aus einem freigegebenen GitHub-Release herunterladen.
+2. Die Datei `iobroker.ring-live-0.14.0.tgz` aus einem freigegebenen GitHub-Release herunterladen.
 3. Im ioBroker Admin die manuelle Adapterinstallation öffnen und das lokale Paket installieren. Falls keine Instanz angelegt wird, eine Instanz von `ring-live` hinzufügen.
 4. Die Instanz starten, auch wenn noch keine Anmeldung gespeichert ist.
 5. Die Einstellungen öffnen und sich wie unten beschrieben anmelden.
@@ -49,7 +49,7 @@ Alternative für erfahrene Nutzer auf dem ioBroker-Host:
 
 ```bash
 cd /opt/iobroker
-npm install /absoluter/pfad/iobroker.ring-live-0.13.0.tgz
+npm install /absoluter/pfad/iobroker.ring-live-0.14.0.tgz
 iobroker upload ring-live
 # Nur wenn noch keine Instanz existiert:
 iobroker add ring-live
@@ -163,3 +163,13 @@ Das mitgelieferte Widget **Ring Live – Videoarchiv** zeigt gespeicherte Aufnah
 ### Videoanfang ab 0.13.0
 
 Die Aufnahme wartet auf ein vollständig empfangenes Schlüsselbild. Doppelte, zu späte und unvollständige Video-Pakete werden vor dem Decoder behandelt. Der Start kann dadurch später erfolgen; ohne geeignetes Startbild wird keine erfolgreiche Aufnahme gespeichert. Alte Videos bleiben unverändert. Neue numerische Zähler stehen unter Video.diagnostics.
+
+## Livevideo mit Ton (0.14.0)
+
+In der Kameraseite **Live ansehen** wählen und mit **Live beenden** stoppen. Der Stream endet auch beim Verlassen oder Ausblenden der Seite und nach spätestens zwei Minuten. Ton wird von der Kamera empfangen; der Browser kann einen zusätzlichen Klick auf Wiedergabe verlangen. Es wird kein Mikrofon des Browsers geöffnet und keine Aufzeichnung gespeichert.
+
+In VIS-2 steht das Widget **Ring Live – Livevideo mit Ton** bereit. Eine Ring-Live-Kamera auswählen; im Editor bleibt der Abruf deaktiviert. Das vorhandene Bild- und Videoarchiv-Widget bleibt erhalten.
+
+Die Übertragung nutzt WebRTC mit den vorhandenen Abhängigkeiten, ohne weitere Container und ohne zusätzlichen HTTP-Server. Browser und ioBroker-Host müssen sich direkt über UDP erreichen können, üblicherweise im gleichen LAN. Es gibt keinen TURN-Relay oder automatisch eingerichtete Routerfreigaben. Docker-Bridge-Netze, Reverse-Proxys allein und entfernte Zugriffe garantieren diese Verbindung nicht. Der verwendete H.264-Profiltyp und Opus beziehungsweise PCMU müssen vom Browser unterstützt werden; bei abweichendem H.264-Profil wird bei vorhandenem FFmpeg für den Browser umgerechnet (höchstens 1280 × 720, 15 Bilder/s). Das benötigt während des Livestreams zusätzliche Rechenleistung. Ohne geeigneten Codec oder FFmpeg wird der Abruf abgelehnt.
+
+Ein einzelner Liveabruf belegt den Medienplatz. Gleichzeitige HD-Schnappschüsse, Clips oder weitere Zuschauer melden `busy`; Klingelereignisse und Standardbilder laufen unabhängig weiter. Ohne Lebenszeichen des Players endet die Sitzung spätestens nach 20 Sekunden. SDP, ICE-Adressen und Sitzungsschlüssel werden nicht als Datenpunkte, Protokolle oder Dateien gespeichert. Die neue Funktion benötigt noch einen praktischen Test an einer Ring-Kamera.
