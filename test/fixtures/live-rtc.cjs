@@ -10,7 +10,7 @@ const watchdog=setTimeout(()=>{console.log(JSON.stringify({ok:false,stage,error:
  const transcode=process.argv[2]==='transcode';let ff,audioTimer;
 
  const codecs={audio:[new RTCRtpCodecParameters({mimeType:'audio/opus',clockRate:48000,channels:2})],video:[new RTCRtpCodecParameters({mimeType:'video/H264',clockRate:90000,parameters:`packetization-mode=1;profile-level-id=${transcode?'42e01f':'640029'};level-asymmetry-allowed=1`})]};
- const browser=new RTCPeerConnection({iceServers:[],codecs});
+ const browser=new RTCPeerConnection({iceServers:[],bundlePolicy:'max-bundle',codecs});
  browser.addTransceiver('video',{direction:'recvonly'});browser.addTransceiver('audio',{direction:'recvonly'});
  let videoPackets=0,audioPackets=0,stops=0;const profiles=[];
  browser.onTrack.subscribe(track=>track.onReceiveRtp.subscribe(packet=>{if(track.kind==='video'){const frame=require('../../lib/video-start-gate').inspectFrame([{payload:packet.payload}]);const sps=frame?.parameters.get(7);if(sps)profiles.push(sps[1]);}if(track.kind==='video')videoPackets++;else audioPackets++;}));
@@ -38,4 +38,6 @@ const watchdog=setTimeout(()=>{console.log(JSON.stringify({ok:false,stage,error:
   if(transcode){assert.ok(profiles.length>0);assert.ok(profiles.every(p=>p===0x42),'transcoded stream must publish only its own baseline parameter sets');}
   assert.ok(live.active.gate.openedOnce);assert.equal(live.control(owner,answer.key,true).status,'stopped');assert.equal(live.active,null);assert.equal(stops,1);
  }finally{clearInterval(audioTimer);ff?.kill();live.close();await Promise.race([browser.close(),new Promise(r=>setTimeout(r,500))]);}
+ await new Promise(r=>setTimeout(r,150));
+ assert.equal(process._getActiveHandles().filter(h=>h instanceof require('node:dgram').Socket).length,0,'all live UDP sockets must close');
 })().then(()=>{clearTimeout(watchdog);console.log(JSON.stringify({ok:true}));process.exit(0);},error=>{clearTimeout(watchdog);console.log(JSON.stringify({ok:false,stage,error:error.message}));process.exit(1);});

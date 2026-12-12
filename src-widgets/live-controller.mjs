@@ -17,7 +17,7 @@ export class LiveController {
         const bytes=E.crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
         const hex=[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');
         owner=`${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;this.owner=owner;this.id=id;
-        pc=new E.RTCPeerConnection({iceServers:[]});this.pc=pc;
+        pc=new E.RTCPeerConnection({iceServers:[],bundlePolicy:'max-bundle'});this.pc=pc;
         const stream=new E.MediaStream();this.video.srcObject=stream;this.video.hidden=false;
         pc.addTransceiver('video',{direction:'recvonly'});pc.addTransceiver('audio',{direction:'recvonly'});
         pc.ontrack=event=>{if(generation===this.generation){stream.addTrack(event.track);this.video.play().catch(()=>{if(generation===this.generation)this.status('playRequired');});}};
