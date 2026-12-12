@@ -8,7 +8,7 @@
     "node": ">=22.19.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
     "prepack": "node scripts/prepare-bundle.cjs",
     "postpack": "node scripts/restore-bundle.cjs",
     "build:widgets": "node scripts/build-widgets.mjs",
