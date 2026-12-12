@@ -51,6 +51,10 @@
     },
     "icon": "ring-live.png",
     "news": {
+      "0.14.0": {
+        "de": "Livevideo mit Ton in der Kameraseite und als VIS-2-Widget, mit Start/Stopp und begrenzter Laufzeit.",
+        "en": "Live video with audio in Admin and a VIS-2 widget, with manual start/stop and a bounded lifetime."
+      },
       "0.13.0": {
         "de": "Video beginnt erst mit vollständig empfangenem Schlüsselbild; RTP-Pakete werden sortiert und entdoppelt.",
         "en": "Video starts with a complete received key frame; RTP packets are reordered and deduplicated."
