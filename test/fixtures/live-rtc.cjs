@@ -12,8 +12,8 @@ const watchdog=setTimeout(()=>{console.log(JSON.stringify({ok:false,stage,error:
  const codecs={audio:[new RTCRtpCodecParameters({mimeType:'audio/opus',clockRate:48000,channels:2})],video:[new RTCRtpCodecParameters({mimeType:'video/H264',clockRate:90000,parameters:`packetization-mode=1;profile-level-id=${transcode?'42e01f':'640029'};level-asymmetry-allowed=1`})]};
  const browser=new RTCPeerConnection({iceServers:[],codecs});
  browser.addTransceiver('video',{direction:'recvonly'});browser.addTransceiver('audio',{direction:'recvonly'});
- let videoPackets=0,audioPackets=0,stops=0;
- browser.onTrack.subscribe(track=>track.onReceiveRtp.subscribe(()=>{if(track.kind==='video')videoPackets++;else audioPackets++;}));
+ let videoPackets=0,audioPackets=0,stops=0;const profiles=[];
+ browser.onTrack.subscribe(track=>track.onReceiveRtp.subscribe(packet=>{if(track.kind==='video'){const frame=require('../../lib/video-start-gate').inspectFrame([{payload:packet.payload}]);const sps=frame?.parameters.get(7);if(sps)profiles.push(sps[1]);}if(track.kind==='video')videoPackets++;else audioPackets++;}));
  const answered=new ReplaySubject(1);answered.next('v=0\r\nm=video 9 RTP/AVP 96\r\na=rtpmap:96 H264/90000\r\na=fmtp:96 packetization-mode=1;profile-level-id=640029;level-asymmetry-allowed=1\r\nm=audio 9 RTP/AVP 111\r\na=rtpmap:111 opus/48000/2\r\n');
  const session={videoSplitter:{send:async()=>{}},audioSplitter:{send:async()=>{}},connection:{onCallAnswered:answered},onVideoRtp:new Subject(),onAudioRtp:new Subject(),onCallEnded:new Subject(),stop(){stops++;clearInterval(audioTimer);ff?.kill();},requestKeyFrame(){}};
  session.startTranscoding=async options=>{
@@ -35,6 +35,7 @@ const watchdog=setTimeout(()=>{console.log(JSON.stringify({ok:false,stage,error:
   session.onVideoRtp.next(packet(2,7000,[24,0,2,0x67,1,0,2,0x68,1,0,2,0x65,1]));
   for(let n=3;n<10;n++){session.onVideoRtp.next(packet(n,7000+n*6000,[0x61,1]));session.onAudioRtp.next(packet(n,48000+n*960,[0xf8,0xff,0xfe],'audio'));}
   }stage='media';await until(()=>videoPackets>0&&audioPackets>0);
+  if(transcode){assert.ok(profiles.length>0);assert.ok(profiles.every(p=>p===0x42),'transcoded stream must publish only its own baseline parameter sets');}
   assert.ok(live.active.gate.openedOnce);assert.equal(live.control(owner,answer.key,true).status,'stopped');assert.equal(live.active,null);assert.equal(stops,1);
  }finally{clearInterval(audioTimer);ff?.kill();live.close();await Promise.race([browser.close(),new Promise(r=>setTimeout(r,500))]);}
 })().then(()=>{clearTimeout(watchdog);console.log(JSON.stringify({ok:true}));process.exit(0);},error=>{clearTimeout(watchdog);console.log(JSON.stringify({ok:false,stage,error:error.message}));process.exit(1);});
