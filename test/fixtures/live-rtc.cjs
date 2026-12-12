@@ -15,7 +15,7 @@ const watchdog=setTimeout(()=>{console.log(JSON.stringify({ok:false,stage,error:
  let videoPackets=0,audioPackets=0,stops=0;
  browser.onTrack.subscribe(track=>track.onReceiveRtp.subscribe(()=>{if(track.kind==='video')videoPackets++;else audioPackets++;}));
  const answered=new ReplaySubject(1);answered.next('v=0\r\nm=video 9 RTP/AVP 96\r\na=rtpmap:96 H264/90000\r\na=fmtp:96 packetization-mode=1;profile-level-id=640029;level-asymmetry-allowed=1\r\nm=audio 9 RTP/AVP 111\r\na=rtpmap:111 opus/48000/2\r\n');
- const session={connection:{onCallAnswered:answered},onVideoRtp:new Subject(),onAudioRtp:new Subject(),onCallEnded:new Subject(),stop(){stops++;clearInterval(audioTimer);ff?.kill();},requestKeyFrame(){}};
+ const session={videoSplitter:{send:async()=>{}},audioSplitter:{send:async()=>{}},connection:{onCallAnswered:answered},onVideoRtp:new Subject(),onAudioRtp:new Subject(),onCallEnded:new Subject(),stop(){stops++;clearInterval(audioTimer);ff?.kill();},requestKeyFrame(){}};
  session.startTranscoding=async options=>{
     const {pathToFileURL}=require('node:url');const {defaultFfmpegPath}=await import(pathToFileURL(req.resolve('@homebridge/camera-utils')).href);
     const {spawn}=require('node:child_process');
