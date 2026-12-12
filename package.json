@@ -1,6 +1,6 @@
 {
   "name": "iobroker.ring-live",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Ring cameras, doorbell and motion events, and snapshots for ioBroker",
   "main": "main.js",
   "license": "MIT",

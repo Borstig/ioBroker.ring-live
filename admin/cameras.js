@@ -118,6 +118,14 @@
                 });
                 card.querySelector('.delete-selected').addEventListener('click', event => { void deleteImages(camera.id, visibleKeys(card, true), event.currentTarget); });
                 card.querySelector('.delete-visible').addEventListener('click', event => { void deleteImages(camera.id, visibleKeys(card), event.currentTarget); });
+                if(window.RingLivePlayer){
+                    const {LiveController,messages}=window.RingLivePlayer;
+                    card.livePlayer=new LiveController({video:card.querySelector('.live-player'),command:(name,data)=>command(name,data,25000),status:value=>text(card,'.live-status',messages[value]||messages.failed),change:active=>{
+                        card.querySelector('.live-start').hidden=active;card.querySelector('.live-stop').hidden=!active;
+                    }});
+                    card.querySelector('.live-start').addEventListener('click',()=>{void card.livePlayer.start(camera.id);});
+                    card.querySelector('.live-stop').addEventListener('click',()=>card.livePlayer.stop());
+                }
                 card.querySelector('.record-video').addEventListener('click', () => { void recordVideo(camera.id); });
                 card.querySelector('.video-prev').addEventListener('click', () => { void videoPage(camera.id, Math.max(0, Number(card.dataset.videoPage || 0)-1)); });
                 card.querySelector('.video-next').addEventListener('click', () => { void videoPage(camera.id, Number(card.dataset.videoPage || 0)+1); });
@@ -166,7 +174,7 @@
                 renderMetadata(card.querySelector('.preview-details'), [['Bild', 'Noch kein gespeicherter Schnappschuss']]);
             }
         }
-        for (const [id, card] of cards) if (!seen.has(id)) { card.remove(); cards.delete(id); }
+        for (const [id, card] of cards) if (!seen.has(id)) { card.livePlayer?.destroy(); card.remove(); cards.delete(id); }
     }
     function renderArchive(card, archive, id) {
         const data = archive || { enabled: {}, entries: [], total: 0, page: 0 };
@@ -365,8 +373,8 @@
     document.querySelector('#refresh').addEventListener('click', () => { void refresh(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
     socket.on('connect', () => { void refresh(); });
-    socket.on('disconnect', () => { connected = false; connection.textContent = 'Verbindung zu ioBroker getrennt'; for (const card of cards.values()) card.querySelector('.capture').disabled = true; });
-    window.addEventListener('pagehide', () => { closed = true; clearTimeout(timer); socket.disconnect(); });
+    socket.on('disconnect', () => { for(const card of cards.values())card.livePlayer?.stop(); connected = false; connection.textContent = 'Verbindung zu ioBroker getrennt'; for (const card of cards.values()) card.querySelector('.capture').disabled = true; });
+    window.addEventListener('pagehide', () => { for(const card of cards.values())card.livePlayer?.destroy(); closed = true; clearTimeout(timer); socket.disconnect(); });
     if (socket.connected) void refresh();
     poll();
 }());

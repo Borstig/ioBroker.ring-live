@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "ring-live",
-    "version": "0.13.0",
+    "version": "0.14.0",
     "titleLang": {
       "en": "Ring Live",
       "de": "Ring Live"
@@ -106,7 +106,8 @@
     },
     "webComponents": [
       "webcomponents/camera-image.json",
-      "webcomponents/video-archive.json"
+      "webcomponents/video-archive.json",
+      "webcomponents/live-video.json"
     ]
   },
   "native": {

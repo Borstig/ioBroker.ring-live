@@ -70,3 +70,12 @@ Die Grenzen sind 2 MiB/2048 Pakete für die Sortierwarteschlange, 2 MiB für ein
 Der reproduzierbare Test nutzt die echte festgeschriebene StreamingSession, echten UDP-Transport und FFmpeg. Im ersten IDR fehlt absichtlich ein Fragment; außerdem kommen um 300 ms verspätete Pakete und um 1100 ms verspätete Duplikate. Die Baseline meldet Decoderfehler, der geschützte Weg muss ohne solche Fehler beginnen und eine vollständige Aufnahme mit Ton liefern. Ein neuer Ring-/NAS-Hardwaretest bleibt erforderlich.
 
 Quellen: https://www.rfc-editor.org/rfc/rfc6184.html und https://ffmpeg.org/ffmpeg-codecs.html (err_detect).
+
+
+## Receive-only live video (0.14.0)
+
+`LiveVideo` owns at most one ephemeral peer in the existing Ring worker. Browser offers contain exactly one recvonly audio and one recvonly video section, no data channels; signaling is bounded at 64 KiB. Codec filtering compensates for the pinned werift MIME-only matcher: only an explicitly compatible H.264 profile/packetization and the Ring-selected Opus or PCMU codec survive. VideoStartGate forwards a complete IDR with parameter sets and bounded reordered packets; timestamps remain unchanged. The local peer's RTP sender assigns its own SSRC and payload type. Browser RTCP feedback requests Ring keyframes at most once per second, with a four-second periodic recovery request.
+
+The main adapter accepts only the three live commands from Admin, web or VIS-2 adapter origins with a known camera, a per-viewer random owner ID and per-session random key for lease/stop. IPC responses resolve separate bounded request maps rather than awaiting camera work in the notification queue. The worker reserves the media slot synchronously and rejects competing HD/video/live calls; standard snapshots and push reception are unchanged.
+
+A start deadline, connection deadline, 20-second heartbeat lease and 120-second absolute limit close peer, gate and Ring call. Late start completions stop their Ring call. The browser closes tracks/peer/timers on hide, page exit, widget detach, camera change and edit mode. All signaling and media remain ephemeral; there are no live URLs, files, states, logs, microphone permissions or external signaling/relay services. ICE uses local candidates only; reachability and codec support remain explicit limits.
